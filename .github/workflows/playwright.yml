@@ -26,7 +26,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: npm test -- --reporter=list,html
+        run: npm test -- --workers=1 --reporter=list,html
         env:
           TOOLSHOP_URL: https://practicesoftwaretesting.com
           TOOLSHOP_API_URL: https://api.practicesoftwaretesting.com
