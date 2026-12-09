@@ -85,20 +85,65 @@ The ratings represent possible risks, not confirmed defects or measured failure 
 
 ## 5. Scenarios
 
-The following scenarios are an initial draft. Expected results will be reviewed after product owner clarification.
+The following scenarios cover positive, negative, boundary, integration and basic performance testing.
+
+Expected results are based on the project brief, API documentation and documented assumptions. Assumptions will be reviewed after product owner clarification.
 
 | ID | Scenario | Steps | Expected result | Source | UI/API | Automate? |
 |---|---|---|---|---|---|---|
-| S01 | Search using a full product name | Open Toolshop, enter an existing product name and submit the search. | The matching product appears in the results. | Project brief | UI | Yes – proposed |
-| S02 | Search using a partial product name | Search for "pli" and inspect the returned product names. | At least one matching product appears, provided matching products exist, and returned names contain the search term. | A01 | UI | Yes – proposed |
-| S03 | Search through the API | Send GET /products/search with q=pliers and inspect the response. | HTTP 200 is returned and product names match the search term. | API documentation and A01 | API | Yes – proposed |
-| S04 | Combined category and price filtering | Select Hammer and set the price range to $1–$20. Inspect all result pages. | Every returned product belongs to the selected category and is within the selected price range. | A05 and A06 | UI | Yes – proposed |
-| S05 | Price boundary filtering | Identify current product prices and apply minimum and maximum boundaries around them. | Products at the boundaries are included and products outside the range are excluded. | A05 | UI | To be decided |
+| S01 | Search using a full product name | Identify an existing product, enter its full name and submit the search. | The matching product appears in the results. | Project brief | UI | Yes – proposed |
+| S02 | Search using a partial product name | Confirm that products containing "pli" exist. Search for "pli" and inspect all results. | At least one result appears and returned product names contain the search term. | A01 | UI | Yes – proposed |
+| S03 | Search through the API | Send GET /products/search with q=pliers. Inspect the status, response body and all result pages. | HTTP 200 is returned. The response contains matching products with valid names and prices. At least one result appears if matching products exist. | API documentation, project brief and A01 | API | Yes – proposed |
+| S04 | Combined category and price filtering | Select Hammer and set the price range to $1–$20. Inspect all result pages. | Returned products belong to the selected category and fall within the selected price range. Known matching products are not incorrectly excluded. | A05 and A06 | UI | Yes – proposed |
+| S05 | Price boundary filtering | Identify products priced below, exactly at and above selectable price boundaries. Apply the price filter and inspect the results. | Products exactly at the boundaries are included. Products outside the range are excluded. | A05 | UI | To be decided |
 | S06 | UI and API search consistency | Search for the same term through the UI and API under equivalent conditions. Compare all matching results. | Product names, prices and total result counts are consistent. | A10 | UI and API | To be decided |
-| S07 | Search for a nonexistent product | Enter a search term with no matching products. | No matching products are displayed and a clear message appears. | A08 | UI | To be decided |
-| S08 | Sort products by price | Select price ascending and inspect prices within and across result pages. | Prices are arranged from lowest to highest throughout the results. | Project brief and A07 | UI | To be decided |
+| S07 | Search for a nonexistent product | Use a search term that does not match any current product. | No matching products are displayed and a clear message appears. | A08 | UI | To be decided |
+| S08 | Sort products by price ascending | Select price ascending and inspect prices within and across result pages. | Prices are arranged from lowest to highest throughout the results. | Project brief and A07 | UI | To be decided |
+| S09 | Case-insensitive search | Search for "pliers", "PLIERS" and "Pliers". Compare the matching product sets. | All three searches return equivalent matching products when the catalogue remains unchanged. | A02 | UI | To be decided |
+| S10 | Empty search | Clear the search input and submit an empty search without active filters. | The available product catalogue is displayed. | A03 | UI | To be decided |
+| S11 | Search with extra spaces | Search for "pliers" and then repeat the search with leading and trailing spaces. | Both searches return equivalent matching products when the catalogue remains unchanged. | A04 | UI | To be decided |
+| S12 | Search with special characters | Enter special characters such as @#$% and submit the search. | The page remains functional and handles the input without an application error. | A04 | UI | To be decided |
+| S13 | Category filtering | Select an existing product category without other active filters. Inspect all result pages. | Returned products belong to the selected category and known matching products are not incorrectly excluded. | Project brief | UI | To be decided |
+| S14 | Search combined with filters | Search for an existing product name or partial name, select a relevant category and apply a price range. | Returned products satisfy the search term, selected category and price range together. | A01, A05 and A06 | UI | To be decided |
+| S15 | Sort products by name ascending | Select name ascending and inspect product names within and across result pages. | Product names are arranged in ascending alphabetical order. | Project brief and A07 | UI | To be decided |
+| S16 | Sort products by name descending | Select name descending and inspect product names within and across result pages. | Product names are arranged in descending alphabetical order. | Project brief and A07 | UI | To be decided |
+| S17 | Sort products by price descending | Select price descending and inspect prices within and across result pages. | Prices are arranged from highest to lowest. Products with equal prices are allowed in either order until clarified. | Project brief, A07 and A13 | UI | To be decided |
+| S18 | API category filtering | Retrieve a valid category ID dynamically. Send GET /products using the documented by_category parameter. Inspect all result pages. | HTTP 200 is returned and the products belong to the requested category. | API documentation and project brief | API | To be decided |
+| S19 | API price range filtering | Send GET /products using between=price,10,20. Inspect product prices across all result pages. | HTTP 200 is returned. Prices fall within the requested range, including both boundaries where matching products exist. | API documentation and A05 | API | To be decided |
+| S20 | API sorting | Send GET /products using the documented sort values name,asc; name,desc; price,asc; and price,desc in separate requests. Inspect ordering across pages. | HTTP 200 is returned for each valid request and products follow the requested sorting order. | API documentation and A07 | API | To be decided |
+| S21 | Basic response time | Measure the time from submitting a search, filter or sort action until the results are displayed. Repeat under similar conditions. | Results load successfully. Response times are recorded for comparison against the performance requirement once confirmed. | Project brief and A14 | UI | To be decided |
 
-Additional scenarios will be added after the workshop to cover the remaining risks.
+### Scenario Coverage Summary
+
+| Testing area | Scenario IDs |
+|---|---|
+| Product search | S01, S02, S03, S09, S10, S11, S12 |
+| Category filtering | S13, S18 |
+| Price filtering and boundaries | S05, S19 |
+| Combined filtering | S04, S14 |
+| UI and API consistency | S06 |
+| No matching results | S07 |
+| Sorting and pagination | S08, S15, S16, S17, S20 |
+| Basic performance | S21 |
+
+### Test Design Considerations
+
+- Verify that matching test data exists before executing positive scenarios.
+- Avoid hard-coding product IDs and fixed product counts.
+- Check all relevant result pages rather than only the first page.
+- Confirm that results are not empty when matching products are known to exist.
+- Check that valid matching products are not incorrectly excluded.
+- Record unavailable boundary test data as a coverage limitation.
+- Do not treat observed application behaviour as a confirmed requirement.
+- Do not assign a performance pass or fail result until an acceptable response time has been confirmed.
+- Review all assumptions after receiving product owner clarification.
+
+All 21 scenarios are currently planned scenarios, not completed test executions.
+
+Automation selections will be finalised after reviewing risk, available time, test data and technical feasibility.
+
+Additional changes may be made after the live workshop.
+
 
 ## 6. Test data and environment
 

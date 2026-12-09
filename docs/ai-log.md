@@ -160,3 +160,36 @@ I will save my work frequently and use GitHub checkpoints to reduce the risk of 
 - Automation selection pending.
 
 This log will be updated as the capstone progresses.
+### 10. Test Plan Review and Scenario Expansion
+
+**Prompt summary:**
+I asked ChatGPT to review the initial test scenarios, identify missing coverage and expand Section 5 of my test plan.
+
+**Why I asked:**
+I wanted to identify gaps before the afternoon workshop and ensure that the planned scenarios covered the project requirements and identified risks.
+
+**Changes made:**
+- Expanded the test plan from 8 to 21 proposed scenarios.
+- Added case-insensitive search, empty search, spaces and special characters.
+- Added individual category filtering and search combined with filters.
+- Added ascending and descending sorting.
+- Added API category filtering, price filtering and sorting.
+- Added basic response time testing.
+- Added a scenario coverage summary.
+- Added test design considerations.
+
+**What I learned:**
+A test plan should cover positive, negative and boundary scenarios.
+
+Checking only that returned products are correct is not enough. I should also check that valid matching products have not been incorrectly excluded.
+
+**AI limitations:**
+AI proposed 21 scenarios, but the trainer did not specify a required number.
+
+The proposed scenarios still require review against confirmed requirements and available test data.
+
+Performance thresholds and some expected behaviours remain unconfirmed.
+
+These changes are based on an AI-assisted review, not feedback received from the live workshop.
+
+All 21 scenarios are planned scenarios and have not yet been executed as formal tests.
