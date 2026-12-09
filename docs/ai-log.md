@@ -371,3 +371,144 @@ The problem was resolved by checking the actual file contents and copying the co
 - GitHub backup pending.
 
 This log will be updated as Day 19 progresses.
+
+### 6. UI Automation – S02
+
+**AI prompts used (summarised):**
+
+- Guide me through identifying website locators using Playwright Inspector.
+- Help me understand test.fail() and test.fixme().
+- Create a Page Object and automated test for partial product search.
+- Improve the test to detect missing matching products.
+
+**Why I used AI:**
+
+I wanted to implement a maintainable UI automated test that checks both the relevance and completeness of search results.
+
+**How I used the response:**
+
+AI drafted the SearchPage class and the initial automated test.
+
+I used Playwright Inspector to identify the website locators, created the files in VS Code and executed the test.
+
+The initial test passed but only checked whether the displayed products matched the search term.
+
+AI identified that the test could still pass if some matching products were missing.
+
+The improved test retrieves the full catalogue and compares the expected matching products against the UI results.
+
+**Actual results:**
+
+Initial test:
+- Search term: pli
+- Products returned: 4
+- Tests passed: 1
+- Total execution time: 9.5 seconds
+
+Improved test:
+- Catalogue pages checked: 6
+- Catalogue products checked: 50
+- Expected matching products: 4
+- Actual matching products: 4
+- Tests passed: 1
+- Total execution time: 8.2 seconds
+
+**AI limitations and corrections:**
+
+The initial test did not check for missing matching products.
+
+The initial example locators were not confirmed, so I used Playwright Inspector to identify the actual data-test attributes.
+
+The improved test depends on the accuracy of the catalogue API and currently checks one UI results page.
+
+**What I learned:**
+
+A passing test can still have coverage gaps. Search testing should check for missing products as well as incorrect products.
+
+**GitHub commit:** ad5b3f4
+
+### 7. API Automation – S03
+
+**AI prompts used (summarised):**
+
+- Guide me through checking the search API response.
+- Create a Playwright API automated test for S03.
+- Include assertions for status, product names, prices, pagination and completeness.
+- Help me document the execution results.
+
+**Why I used AI:**
+
+I wanted to verify that the API returns accurate and complete search results without hard-coding product counts or IDs.
+
+**How I used the response:**
+
+I checked the API response using PowerShell.
+
+AI drafted the automated test using the Playwright request fixture.
+
+I implemented the code, executed the test and verified the results.
+
+The test retrieves the catalogue dynamically and compares matching product names and prices against the search API response.
+
+**Actual results:**
+
+- HTTP method: GET
+- Endpoint: /products/search
+- Search term: pliers
+- HTTP status: 200 OK
+- Expected matching products: 4
+- Actual matching products: 4
+- Reported total: 4
+- Product names and prices matched the catalogue.
+- Tests passed: 1
+- Test duration: 4.4 seconds
+- Total execution time: 5.6 seconds
+
+**Cleanup:**
+
+No cleanup was required because the test only uses read-only GET requests.
+
+**AI limitations:**
+
+The test depends on the accuracy of the catalogue API.
+
+Checking non-negative prices is a basic data-validity check rather than a confirmed product owner requirement.
+
+The UI and API tests used different search terms, so their matching results do not establish complete same-query consistency.
+
+**What I learned:**
+
+Checking HTTP status alone is not enough. API tests should also verify response content, completeness and data consistency.
+
+**GitHub commit:** 44f2545
+
+### 8. Technical Interruption and Recovery
+
+My laptop unexpectedly shut down again during Day 19 preparation.
+
+The exact cause has not been confirmed.
+
+The successful API test result was available, and I backed up the completed test to GitHub.
+
+Both compulsory automated tests are now safely stored in the remote repository.
+
+To reduce the risk of further interruptions, I will avoid unnecessary local test executions and use GitHub Actions to check the automated suite.
+
+### 9. Updated Progress
+
+- Product owner answers reviewed.
+- Test plan updated with 23 scenarios.
+- S02 UI automation implemented and passed.
+- S03 API automation implemented and passed.
+- Both automated tests pushed to main.
+- UI and API Notion documentation completed.
+- Test plan execution status update pending.
+- Full suite and CI verification pending.
+- Remaining manual scenarios pending.
+- Workshop participation pending.
+- Fresh clone verification pending.
+- Defect documentation pending.
+
+Both compulsory automated tests have passed individually.
+
+This log will be updated as the remaining capstone activities are completed.

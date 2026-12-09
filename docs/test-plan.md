@@ -357,3 +357,50 @@ Product owner answers reviewed during Day 19 preparation. Remaining undecided re
 - Updated scenario sources and expected results for empty search, special characters and performance.
 - Confirmed automation order: S02, S03, then optional S04.
 - All 23 scenarios remain planned; no execution results have been recorded yet.
+
+
+
+---
+
+## Appendix – Day 19 Test Execution Results
+
+### Automated Test Results
+
+| Scenario ID | Test type | Status | Actual result | Evidence |
+|---|---|---|---|---|
+| S02 | UI automation | PASS | Checked 50 catalogue products across 6 pages. All 4 expected matching products were returned in the UI. | [Test file](../tests/search-partial.spec.ts) |
+| S03 | API automation | PASS | HTTP 200 returned. All 4 expected matching products were returned, and their names and prices matched the catalogue. | [Test file](../tests/search-api.spec.ts) |
+
+### Execution Summary
+
+| Metric | Result |
+|---|---|
+| Total planned scenarios | 23 |
+| Formally executed scenarios | 2 |
+| Passed scenarios | 2 |
+| Failed scenarios | 0 |
+| Pending scenarios | 21 |
+| Required UI automation | Passed |
+| Required API automation | Passed |
+| Full suite verification | Pending |
+| Final CI verification | Pending |
+
+### Known Coverage Limitations
+
+- S02 currently checks one UI search results page.
+- Both automated tests depend on the accuracy of the catalogue API.
+- The UI and API tests use different search terms.
+- Search response time has not been formally measured.
+- The remaining 21 scenarios have not yet been formally executed.
+
+### Evidence
+
+- S02 initial execution: day19-s02-ui-test-passed.png
+- S02 improved execution: day19-s02-ui-improved-test-passed.png
+- S03 execution: day19-s03-api-test-passed.png
+
+Screenshots are stored in the corresponding Day 19 Notion deliverables.
+
+### Current Release Status
+
+A final release recommendation cannot yet be made because the remaining high-priority scenarios, full suite execution and final CI verification are pending.
