@@ -193,3 +193,71 @@ Performance thresholds and some expected behaviours remain unconfirmed.
 These changes are based on an AI-assisted review, not feedback received from the live workshop.
 
 All 21 scenarios are planned scenarios and have not yet been executed as formal tests.
+
+## 11.Workshop Feedback and Final Test Plan Review
+
+### Purpose
+
+To improve my test plan using the workshop discussion and prepare it for test implementation.
+
+### AI Prompts Used (Summarised)
+
+- Help me prepare a presentation based on my existing test plan.
+- Review the workshop transcript and identify relevant improvements.
+- Help me document my workshop participation and planned fixes.
+- Review my existing test plan and provide a complete corrected version incorporating the improvements.
+
+### Why I Used AI
+
+I wanted to ensure that the workshop improvements were properly incorporated without losing existing requirements or duplicating information.
+
+### Changes Made
+
+- Clarified the standard Toolshop testing environment and release assumption.
+- Separated UI and API testing within the scope.
+- Improved the explanation of risk rankings.
+- Added assumption A16 for preserving active search terms and filters during sorting.
+- Added S22 for sorting with an active search.
+- Added S23 for sorting with active category and price filters.
+- Expanded the test plan from 21 to 23 scenarios.
+- Updated the automation selection and scenario priorities.
+- Improved the release criteria.
+- Corrected a Markdown heading formatting error.
+
+### Automation Decisions
+
+S02 and S03 were selected for automation because they cover the highest-ranked search risk through both the UI and API.
+
+S04 will initially remain manual because combined filtering requires additional implementation time and test data preparation.
+
+It may be automated after the required UI and API tests are working.
+
+### What I Learned
+
+I learned that testing features individually is not always enough. Sorting should also be tested while search terms and filters are active.
+
+I also learned that documenting the correct testing environment is important because different versions of the same application may behave differently.
+
+### AI Limitations and Verification
+
+AI drafted the revised test plan, including additional scenarios, assumptions and proposed execution priorities.
+
+These suggestions are not confirmed product owner requirements and must be reviewed after clarification.
+
+The initial PowerShell verification command counted 26 rows because it included three entries from the automation selection table.
+
+A more specific command confirmed that the main scenario table contains 23 scenarios.
+
+### Workshop Participation
+
+I attended the workshop and participated in the group discussion but did not get time to present my own test plan.
+
+The improvements were based on peer presentations and general workshop guidance rather than direct feedback on my own work.
+
+### Current Status
+
+The two planned workshop improvements have been incorporated into the test plan.
+
+All 23 scenarios remain planned scenarios. Formal test execution has not yet been completed.
+
+Product owner clarification is still pending.
