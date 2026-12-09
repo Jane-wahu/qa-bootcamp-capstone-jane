@@ -1,0 +1,162 @@
+# Capstone AI Usage Log
+
+Author: Jane W. Kitavi
+Project: Toolshop Release 2.4
+
+## Day 18 – 9 December 2026
+
+### 1. Understanding the Requirements
+
+**Prompt summary:**
+I asked ChatGPT to explain and rewrite the capstone requirements in simple words.
+
+**Why I asked:**
+I wanted to understand what the project required before preparing the test plan.
+
+**How I used the response:**
+I used the explanation to organise the requirements into search, filtering, sorting, accuracy, performance and usability.
+
+**What I learned:**
+A requirement describes what the product should do, while a test scenario describes how I will verify it.
+
+**Limitation:**
+AI helped draft the feature-specific requirements. I did not complete all the requirement notes independently before using AI.
+
+### 2. UI and API Feature Exploration
+
+**Prompt summary:**
+I asked ChatGPT to guide me step by step through exploring Toolshop using the website and API documentation.
+
+**Why I asked:**
+I wanted to understand the current behaviour of the application before designing test scenarios.
+
+**How I used the response:**
+I performed the practical exploration, entered search terms, applied filters, checked sorting, executed an API request and captured screenshots.
+
+I compared the UI and API results for the search term "pliers".
+
+**What I learned:**
+The UI and API can be compared to check whether shoppers receive consistent product information.
+
+**Limitation:**
+The current behaviour of the application is not automatically the expected behaviour. Expected results must come from the brief, API documentation, product owner clarification or a stated assumption.
+
+### 3. Product Owner Questions
+
+**Prompt summary:**
+I asked ChatGPT to help identify and organise questions about unclear requirements.
+
+**Why I asked:**
+The brief did not explain every detail of search, filtering, sorting and performance.
+
+**How I used the response:**
+AI helped draft questions about partial searches, capital letters, price boundaries, combined filters, pagination and response times.
+
+**What I learned:**
+Asking specific questions before writing tests helps prevent incorrect assumptions.
+
+**Limitation:**
+The questions are not confirmed requirements. Product owner answers are still pending.
+
+### 4. Risk Assessment
+
+**Prompt summary:**
+I asked ChatGPT to draft and rank the risks associated with search, filtering and sorting.
+
+**Why I asked:**
+I wanted to identify which scenarios should receive the highest testing priority.
+
+**How I used the response:**
+AI suggested risk rankings, likelihood and impact ratings, business consequences and test ideas.
+
+**What I learned:**
+Testing should prioritise problems that could have the greatest impact on shoppers and the business.
+
+**Limitation:**
+The likelihood ratings are estimates, not measured failure rates. The identified risks are possible problems, not confirmed defects.
+
+### 5. Scope, Exclusions and Assumptions
+
+**Prompt summary:**
+I asked ChatGPT to prepare the testing scope, exclusions and assumptions.
+
+**Why I asked:**
+I wanted to keep the capstone focused on the release requirements and available testing time.
+
+**How I used the response:**
+AI helped organise the testing areas, suggested exclusions and drafted temporary assumptions.
+
+**What I learned:**
+Excluding unrelated features allows QA to focus on the most important release risks.
+
+**Limitation:**
+The assumptions must be reviewed after receiving the product owner's answers.
+
+### 6. Draft Test Plan
+
+**Prompt summary:**
+I asked ChatGPT to guide me through creating the test plan in VS Code and preparing the initial content.
+
+**Why I asked:**
+I wanted to combine the morning deliverables into one structured test plan.
+
+**How I used the response:**
+AI drafted the Markdown test plan using seven sections:
+
+- Scope
+- Exclusions
+- Assumptions
+- Risks
+- Scenarios
+- Test data and environment
+- Release criteria
+
+AI also proposed eight initial test scenarios and release criteria.
+
+I created the file in VS Code, pasted the draft, saved it and opened the Markdown preview.
+
+**What I learned:**
+A test plan should connect requirements, risks, test scenarios, expected results and release decisions.
+
+**Limitation:**
+The draft is AI-assisted and still requires my review, workshop feedback and product owner clarification.
+
+### 7. AI Limitations and Corrections
+
+AI suggested several expected behaviours before the product owner confirmed them.
+
+These behaviours are documented as assumptions rather than confirmed requirements.
+
+AI also previously described some exploration results that were not independently verified from the available screenshots. These observations require verification before being used as testing evidence.
+
+I need to ensure that:
+
+- Expected results have a reliable source.
+- Proposed scenarios are not reported as executed tests.
+- Potential risks are not reported as confirmed defects.
+- Changing product counts and IDs are not hard-coded.
+- AI-generated suggestions are reviewed before implementation.
+
+### 8. Technical Interruption and Recovery
+
+My laptop unexpectedly crashed and restarted during Day 18.
+
+Windows Reliability Monitor reported error code 0x0000000A (IRQL_NOT_LESS_OR_EQUAL), an unexpected shutdown and two failed Windows updates.
+
+The exact cause has not been confirmed.
+
+After restarting, I reopened the capstone repository and confirmed that the draft test plan was still visible.
+
+I will save my work frequently and use GitHub checkpoints to reduce the risk of losing completed work.
+
+### 9. Current Status
+
+- Morning deliverables completed in Notion.
+- Draft test plan created in VS Code.
+- AI usage documented.
+- Workshop feedback pending.
+- Product owner clarification pending.
+- Final test plan review pending.
+- Automation selection pending.
+
+This log will be updated as the capstone progresses.
