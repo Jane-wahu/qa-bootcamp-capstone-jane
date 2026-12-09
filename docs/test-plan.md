@@ -509,3 +509,231 @@ Consistency was verified using one search term with a single page of results. Ot
 
 - day19-s06-ui-search-results.png
 - day19-s06-api-search-results.png
+
+
+
+### S01 – Manual Execution Result
+
+- Status: PASS
+- Requirement source: Project brief
+- Search term: Combination Pliers
+- Expected result: The matching product appears.
+- Actual result: Combination Pliers was displayed.
+- Product count: 1
+- Product price: $14.15
+- Displayed price range: $1–$100
+
+**Conclusion:**
+
+Searching using the full product name returned the correct product. No defect was identified in this scenario.
+
+**Evidence:**
+
+- day19-s01-full-name-search.png
+
+
+### S13 – Manual Execution Result
+
+- Status: PASS
+- Requirement source: Project brief
+- Selected category: Hammer
+- Displayed price range: $1–$200
+- Expected result: All matching Hammer products are displayed.
+- Actual UI product count: 7
+- API product count: 7
+- UI result pages: 1
+- Missing products: 0
+- Unexpected products: 0
+- Price differences: 0
+
+**Observation:**
+
+The earlier category baseline contained eight products, including a synthetic test product. The current UI and API returned seven products. The reason for the catalogue change was not established.
+
+**Conclusion:**
+
+All seven UI products matched the current API category results. No category filtering defect was identified.
+
+**Evidence:**
+
+- day19-s13-category-filter-results.png
+- day19-s18-api-category-filter.png
+
+### S18 – Manual Execution Result
+
+- Status: PASS
+- Requirement source: API documentation and project brief
+- Endpoint: GET /products
+- Parameter: by_category
+- Selected category: Hammer
+- Category ID: Retrieved dynamically from GET /categories
+- Expected HTTP status: 200
+- Actual HTTP status: 200
+- Result pages: 1
+- Total reported: 7
+- Total retrieved: 7
+- Incorrect category products: 0
+
+**Verification corrections:**
+
+The initial AI-generated PowerShell command was missing the UseBasicParsing option.
+
+The initial category check used category_id instead of category.id. After inspecting the JSON response, the verification was corrected.
+
+These were test execution and verification issues, not product defects.
+
+**Conclusion:**
+
+All seven returned products belonged to the requested Hammer category. No API category filtering defect was identified.
+
+**Evidence:**
+
+- day19-s18-api-category-filter.png
+
+
+
+### S14 – Manual Execution Result
+
+- Status: PASS
+- Requirement source: Product owner answers A01, A05 and A06
+- Search term: claw
+- Selected category: Hammer
+- Price range: $1–$20
+- Search baseline count: 3
+- Expected combined result count: 2
+- Actual combined result count: 2
+- Missing products: 0
+- Unexpected products: 0
+
+| Product | Price | Result |
+|---|---:|---|
+| Claw Hammer with Shock Reduction Grip | $13.41 | PASS |
+| Claw Hammer | $11.48 | PASS |
+
+**Observation:**
+
+The initial attempt returned six products. The search may not have been submitted correctly. After submitting the search and applying the filters, the expected two products were returned.
+
+Claw Hammer with Fiberglass Handle ($20.14) was correctly excluded because its price exceeded the selected maximum.
+
+**Conclusion:**
+
+The search, category and price conditions worked together in the verified execution. No product defect was confirmed.
+
+**Evidence:**
+
+- day19-s14-search-baseline.png
+- day19-s14-search-combined-filters.png
+
+
+### S19 – Manual Execution Result
+
+- Status: PARTIAL PASS
+- Requirement source: API documentation and product owner answer A05
+- Endpoint: GET /products
+- Parameter: between=price,10,20
+- Expected HTTP status: 200
+- Last HTTP status: 200
+- Result pages retrieved: 2
+- Total reported: 17
+- Total retrieved: 17
+- Lowest returned price: $10.07
+- Highest returned price: $18.63
+- Products outside the requested range: 0
+- Products returned at exactly $10: 0
+- Products returned at exactly $20: 0
+
+**Conclusion:**
+
+All 17 retrieved products were within the requested price range. The retrieved product count matched the reported total.
+
+**Limitation:**
+
+Exact boundary inclusivity could not be confirmed. No products priced exactly $10 or $20 were returned, and the earlier catalogue inspection found no whole-number prices.
+
+No price filtering defect was confirmed.
+
+**Evidence:**
+
+- day19-s19-api-price-filter.png
+- day19-s19-api-price-verification.png
+
+
+### S22 – Manual Execution Result
+
+- Status: PASS
+- Requirement source: Project brief, A01, A07 and A16
+- Product owner confirmed: A01 and A07
+- Remaining assumption: A16
+- Search term: pliers
+- Baseline product count: 4
+- Ascending product count: 4
+- Descending product count: 4
+- Missing products: 0
+- Unexpected products: 0
+
+| Position | Name Ascending | Name Descending |
+|---|---|---|
+| 1 | Combination Pliers | Slip Joint Pliers |
+| 2 | Long Nose Pliers | Pliers |
+| 3 | Pliers | Long Nose Pliers |
+| 4 | Slip Joint Pliers | Combination Pliers |
+
+**Conclusion:**
+
+Both name sorting directions returned the correct alphabetical order while preserving the active search and all four matching products.
+
+No sorting defect was identified.
+
+**Limitation:**
+
+The search returned a single page of results. Sorting across multiple pages remains unverified by this scenario.
+
+**Evidence:**
+
+- day19-s22-name-ascending.png
+- day19-s22-name-descending.png
+
+
+### S23 – Manual Execution Result
+
+- Status: PASS
+- Requirement source: Project brief, A05, A06, A07, A13 and A16
+- Product owner confirmed: A05, A06 and A07
+- Remaining assumptions: A13 and A16
+- Selected category: Hammer
+- Price range: $1–$20
+- Baseline product count: 6
+- Ascending product count: 6
+- Descending product count: 6
+- Missing products: 0
+- Unexpected products: 0
+- Products outside price range: 0
+
+| Position | Price Ascending | Price Descending |
+|---|---:|---:|
+| 1 | $11.14 | $18.63 |
+| 2 | $11.48 | $17.75 |
+| 3 | $12.58 | $13.41 |
+| 4 | $13.41 | $12.58 |
+| 5 | $17.75 | $11.48 |
+| 6 | $18.63 | $11.14 |
+
+**Conclusion:**
+
+Both price sorting directions worked correctly. The Hammer category and selected price range remained active, and all six matching products were preserved.
+
+No sorting defect was identified.
+
+**Limitations:**
+
+Sorting was verified on a single page of results. Equal-price sorting and sorting across multiple pages were not verified in this scenario.
+
+**Evidence:**
+
+- day19-s23-price-ascending.png
+- day19-s23-price-descending.png
+
+
+
+
