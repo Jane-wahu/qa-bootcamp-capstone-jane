@@ -1,9 +1,9 @@
-
 # Toolshop Release 2.4 – Test Plan
 
 Author: Jane W. Kitavi
 Date: 9 December 2026
-Status: Day 18 plan – workshop improvements incorporated; awaiting product owner clarification
+Status: Day 19 preparation – product owner answers reviewed; test execution pending
+Updated: 9 December 2026 (working ahead of Day 19)
 
 ## 1. Scope
 
@@ -60,28 +60,36 @@ Testing will include manual exploration, positive testing, negative testing, bou
 | Database and source code testing | The underlying database and source code are unavailable. |
 | Intentionally buggy Toolshop version | Does not represent the intended live testing environment. |
 
-## 3. Assumptions
+## 3. Confirmed Requirements and Remaining Assumptions
 
-These assumptions will be reviewed after receiving the product owner's answers.
+### Confirmed requirements
 
-| ID | Assumption |
-|---|---|
-| A01 | Search supports full and partial product names. |
-| A02 | Search is case-insensitive. |
-| A03 | An empty search displays the available catalogue. |
-| A04 | Extra spaces should not prevent valid searches, and special characters should not break the page. |
-| A05 | Minimum and maximum price boundaries are inclusive. |
-| A06 | Combined filters return products that meet all selected conditions. |
-| A07 | Sorting applies to all matching products, including additional pages. |
-| A08 | No matching results display a clear message. |
-| A09 | Out-of-stock products may appear if their availability is clearly displayed. |
-| A10 | UI and API results should be consistent when equivalent search conditions are used. |
-| A11 | The standard live Toolshop website and corresponding API represent release 2.4. |
-| A12 | The product catalogue may change during testing. |
-| A13 | No fixed ordering is assumed for products with equal prices until clarified. |
-| A14 | Response times will be measured, but no fixed pass threshold will be used until clarified. |
-| A15 | No specific maximum search length is assumed until clarified. |
-| A16 | Applying sorting should preserve active search terms and filters. |
+| ID | Requirement | Source |
+|---|---|---|
+| A01 | Full or partial search matches anywhere in the product name. | Product owner answers |
+| A02 | Search is case-insensitive. | Product owner answers |
+| A03 | Empty search shows the full catalogue. | Product owner answers |
+| A04 | Leading and trailing spaces are ignored; special characters are plain text and must never break the page. | Product owner answers |
+| A05 | Both price boundaries are inclusive. | Product owner answers |
+| A06 | Search, category and price conditions apply together. | Product owner answers |
+| A07 | Sorting applies to all results, across pages. | Product owner answers |
+| A08 | No results must show a clear message, never a blank page. | Product owner answers |
+| A14 | Results should load within about two seconds under normal conditions. | Product owner answers |
+
+### Remaining assumptions
+
+| ID | Assumption | Reason |
+|---|---|---|
+| A09 | Out-of-stock products may appear if availability is clear. | Not addressed. |
+| A10 | UI and API results should agree under equivalent conditions. | Not explicitly confirmed. |
+| A11 | The standard live Toolshop website and corresponding API represent release 2.4. | Environment assumption. |
+| A12 | The live catalogue may change during testing. | Test data is not controlled. |
+| A13 | Equal-price products may appear in either order. | Tie-breaking not decided. |
+| A15 | No specific maximum search length is assumed. | Maximum length not decided. |
+| A16 | Sorting preserves active search terms and filters. | Not explicitly confirmed. |
+| A17 | Full mobile and accessibility testing remain outside the planned scope. | Requirements not decided. |
+
+Original IDs are retained for traceability. Confirmed requirements are no longer treated as assumptions.
 
 ## 4. Risks
 
@@ -90,15 +98,15 @@ The following risks are ranked according to their estimated likelihood and impac
 | Rank | Risk | Likelihood | Impact | Reason | Test idea |
 |---|---|---|---|---|---|
 | 1 | Incorrect or missing search results | High | High | Shoppers may fail to find available products, causing lost sales. | Search using full and partial product names. |
-| 2 | Incorrect combined filtering | Medium | High | Products may appear outside the selected category or budget. | Apply category and price filters together. |
+| 2 | Incorrect combined filtering | Medium | High | Products may appear outside the selected category or budget. | Apply category and price filters together, then combine them with search. |
 | 3 | Incorrect price boundaries | Medium | High | Suitable products may be excluded or expensive products included. | Test below, at and above price boundaries. |
 | 4 | UI and API inconsistency | Medium | High | Shoppers may receive inaccurate product information. | Compare equivalent UI and API search results. |
 | 5 | Incorrect category filtering | Medium | High | Shoppers may see unrelated products. | Select a category and verify the results. |
 | 6 | Incorrect sorting across pages | Medium | Medium | Shoppers may miss cheaper or relevant products. | Verify sorting within and across pages. |
-| 7 | Incorrect handling of search inputs | Medium | Medium | Valid products may not be found. | Test capital letters, spaces and special characters. |
-| 8 | Slow result loading | Medium | Medium | Shoppers may become frustrated and leave. | Measure response times. |
+| 7 | Incorrect handling of search inputs | Medium | Medium | Valid products may not be found, or special characters may break the page. | Test capital letters, spaces and special characters. |
+| 8 | Slow result loading | Medium | Medium | Shoppers may become frustrated and leave. | Measure repeated response times against the approximate two-second expectation under normal conditions. |
 | 9 | Unclear no-results feedback | Low | Medium | Shoppers may think the website is broken. | Search for a nonexistent product. |
-| 10 | Inconsistent ordering of equal prices | Low | Low | Product ordering may appear inconsistent. | Check products with equal prices after clarification. |
+| 10 | Inconsistent ordering of equal prices | Low | Low | Product ordering may appear inconsistent. | Check price order while allowing either order for equal prices (A13). |
 
 The ratings represent possible risks, not confirmed defects or measured failure rates.
 
@@ -124,35 +132,35 @@ Sorting remains important, but correct sorting cannot compensate for incorrect o
 
 The following scenarios cover positive, negative, boundary, integration and basic performance testing.
 
-Expected results are based on the project brief, API documentation and documented assumptions.
+Expected results are based on the project brief, product owner answers, API documentation and remaining documented assumptions.
 
-Assumptions will be reviewed after product owner clarification.
+Confirmed requirements and remaining assumptions are listed in Section 3.
 
 | ID | Scenario | Steps | Expected result | Source | UI/API | Automate? |
 |---|---|---|---|---|---|---|
 | S01 | Search using a full product name | Identify an existing product, enter its full name and submit the search. | The matching product appears in the results. | Project brief | UI | No – manual |
-| S02 | Search using a partial product name | Confirm that products containing "pli" exist. Search for "pli" and inspect all results. | At least one result appears and returned product names contain the search term. Known matching products are not incorrectly excluded. | A01 | UI | Yes |
-| S03 | Search through the API | Send GET /products/search with q=pliers. Inspect the status, response body and all result pages. | HTTP 200 is returned. The response contains matching products with valid names and prices. At least one result appears if matching products exist. Known matching products are not incorrectly excluded. | API documentation, project brief and A01 | API | Yes |
-| S04 | Combined category and price filtering | Select Hammer and set the price range to $1–$20. Inspect all result pages. | Returned products belong to the selected category and fall within the selected price range. Known matching products are not incorrectly excluded. | A05 and A06 | UI | Optional – manual first |
-| S05 | Price boundary filtering | Identify products priced below, exactly at and above selectable price boundaries. Apply the price filter and inspect the results. | Products exactly at the boundaries are included. Products outside the range are excluded. | A05 | UI | No – manual |
+| S02 | Search using a partial product name | Confirm that products containing "pli" exist. Search for "pli" and inspect all results. | At least one result appears and returned product names contain the search term. Known matching products are not incorrectly excluded. | A01 (product owner answers: A01) | UI | Yes |
+| S03 | Search through the API | Send GET /products/search with q=pliers. Inspect the status, response body and all result pages. | HTTP 200 is returned. The response contains matching products with valid names and prices. At least one result appears if matching products exist. Known matching products are not incorrectly excluded. | API documentation, project brief and A01 (product owner answers: A01) | API | Yes |
+| S04 | Combined category and price filtering | Select Hammer and set the price range to $1–$20. Inspect all result pages. | Returned products belong to the selected category and fall within the selected price range. Known matching products are not incorrectly excluded. | A05 and A06 (product owner answers: A05, A06) | UI | Optional – manual first |
+| S05 | Price boundary filtering | Identify products priced below, exactly at and above selectable price boundaries. Apply the price filter and inspect the results. | Products exactly at the boundaries are included. Products outside the range are excluded. | A05 (product owner answers: A05) | UI | No – manual |
 | S06 | UI and API search consistency | Search for the same term through the UI and API under equivalent conditions. Compare all matching results. | Product names, prices and total result counts are consistent. | A10 | UI and API | No – manual |
-| S07 | Search for a nonexistent product | Use a search term that does not match any current product. | No matching products are displayed and a clear message appears. | A08 | UI | No – manual |
-| S08 | Sort products by price ascending | Select price ascending and inspect prices within and across result pages. | Prices are arranged from lowest to highest throughout the results. | Project brief and A07 | UI | No – manual |
-| S09 | Case-insensitive search | Search for "pliers", "PLIERS" and "Pliers". Compare the matching product sets. | All three searches return equivalent matching products when the catalogue remains unchanged. | A02 | UI | No – manual |
-| S10 | Empty search | Clear the search input and submit an empty search without active filters. | The available product catalogue is displayed. | A03 | UI | No – manual |
-| S11 | Search with extra spaces | Search for "pliers" and then repeat the search with leading and trailing spaces. | Both searches return equivalent matching products when the catalogue remains unchanged. | A04 | UI | No – manual |
-| S12 | Search with special characters | Enter special characters such as @#$% and submit the search. | The page remains functional and handles the input without an application error. | A04 | UI | No – manual |
+| S07 | Search for a nonexistent product | Use a search term that does not match any current product. | No matching products are displayed and a clear message appears. | A08 (product owner answers: A08) | UI | No – manual |
+| S08 | Sort products by price ascending | Select price ascending and inspect prices within and across result pages. | Prices are arranged from lowest to highest throughout the results. | Project brief and A07 (product owner answers: A07) | UI | No – manual |
+| S09 | Case-insensitive search | Search for "pliers", "PLIERS" and "Pliers". Compare the matching product sets. | All three searches return equivalent matching products when the catalogue remains unchanged. | A02 (product owner answers: A02) | UI | No – manual |
+| S10 | Empty search | Clear the search input and submit an empty search without active filters. | The full catalogue is displayed with no active filters. | A03 (product owner answers: A03) | UI | No – manual |
+| S11 | Search with extra spaces | Search for "pliers" and then repeat the search with leading and trailing spaces. | Both searches return equivalent matching products when the catalogue remains unchanged. | A04 (product owner answers: A04) | UI | No – manual |
+| S12 | Search with special characters | Enter special characters such as @#$% and submit the search. | The input is treated as literal text; matching results or a clear no-results message appear, and the page remains functional without an application error. | A04 (product owner answers: A04) | UI | No – manual |
 | S13 | Category filtering | Select an existing product category without other active filters. Inspect all result pages. | Returned products belong to the selected category and known matching products are not incorrectly excluded. | Project brief | UI | No – manual |
-| S14 | Search combined with filters | Search for an existing product name or partial name, select a relevant category and apply a price range. | Returned products satisfy the search term, selected category and price range together. | A01, A05 and A06 | UI | No – manual |
-| S15 | Sort products by name ascending | Select name ascending and inspect product names within and across result pages. | Product names are arranged in ascending alphabetical order. | Project brief and A07 | UI | No – manual |
-| S16 | Sort products by name descending | Select name descending and inspect product names within and across result pages. | Product names are arranged in descending alphabetical order. | Project brief and A07 | UI | No – manual |
-| S17 | Sort products by price descending | Select price descending and inspect prices within and across result pages. | Prices are arranged from highest to lowest. Products with equal prices are allowed in either order until clarified. | Project brief, A07 and A13 | UI | No – manual |
+| S14 | Search combined with filters | Search for an existing product name or partial name, select a relevant category and apply a price range. | Returned products satisfy the search term, selected category and price range together. | A01, A05 and A06 (product owner answers: A01, A05, A06) | UI | No – manual |
+| S15 | Sort products by name ascending | Select name ascending and inspect product names within and across result pages. | Product names are arranged in ascending alphabetical order. | Project brief and A07 (product owner answers: A07) | UI | No – manual |
+| S16 | Sort products by name descending | Select name descending and inspect product names within and across result pages. | Product names are arranged in descending alphabetical order. | Project brief and A07 (product owner answers: A07) | UI | No – manual |
+| S17 | Sort products by price descending | Select price descending and inspect prices within and across result pages. | Prices are arranged from highest to lowest. Products with equal prices are allowed in either order until clarified. | Project brief, A07 and A13 (product owner answers: A07) | UI | No – manual |
 | S18 | API category filtering | Retrieve a valid category ID dynamically. Send GET /products using the documented by_category parameter. Inspect all result pages. | HTTP 200 is returned and the products belong to the requested category. | API documentation and project brief | API | No – manual |
-| S19 | API price range filtering | Send GET /products using between=price,10,20. Inspect product prices across all result pages. | HTTP 200 is returned. Prices fall within the requested range, including both boundaries where matching products exist. | API documentation and A05 | API | No – manual |
-| S20 | API sorting | Send GET /products using the documented sort values name,asc; name,desc; price,asc; and price,desc in separate requests. Inspect ordering across pages. | HTTP 200 is returned for each valid request and products follow the requested sorting order. | API documentation and A07 | API | No – manual |
-| S21 | Basic response time | Measure the time from submitting a search, filter or sort action until the results are displayed. Repeat under similar conditions. | Results load successfully. Response times are recorded for comparison against the performance requirement once confirmed. | Project brief and A14 | UI | No – manual |
-| S22 | Sorting with an active search | Search for "pliers", record matching products, then apply name ascending and descending sorting separately. Inspect all relevant pages. | Products continue to match the search term, the matching product set is preserved when the catalogue is unchanged, and names follow the selected sorting direction. | Project brief, A01, A07 and A16 | UI | No – manual |
-| S23 | Sorting with active category and price filters | Select Hammer and apply a suitable price range. Record matching products, then sort by price ascending and descending separately. Inspect all relevant pages. | Products remain within the selected category and price range, the matching product set is preserved when the catalogue is unchanged, and prices follow the selected sorting direction. | Project brief, A05, A06, A07, A13 and A16 | UI | No – manual |
+| S19 | API price range filtering | Send GET /products using between=price,10,20. Inspect product prices across all result pages. | HTTP 200 is returned. Prices fall within the requested range, including both boundaries where matching products exist. | API documentation and A05 (product owner answers: A05) | API | No – manual |
+| S20 | API sorting | Send GET /products using the documented sort values name,asc; name,desc; price,asc; and price,desc in separate requests. Inspect ordering across pages. | HTTP 200 is returned for each valid request and products follow the requested sorting order. | API documentation and A07 (product owner answers: A07) | API | No – manual |
+| S21 | Basic response time | Measure the time from submitting a search, filter or sort action until the results are displayed. Repeat under similar conditions. | Results load within about two seconds under normal conditions. Record repeated timings and conditions; investigate material delays rather than treating two seconds as a strict cutoff. | Project brief and A14 (product owner answers: A14) | UI | No – manual |
+| S22 | Sorting with an active search | Search for "pliers", record matching products, then apply name ascending and descending sorting separately. Inspect all relevant pages. | Products continue to match the search term, the matching product set is preserved when the catalogue is unchanged, and names follow the selected sorting direction. | Project brief, A01, A07 and A16 (product owner answers: A01, A07) | UI | No – manual |
+| S23 | Sorting with active category and price filters | Select Hammer and apply a suitable price range. Record matching products, then sort by price ascending and descending separately. Inspect all relevant pages. | Products remain within the selected category and price range, the matching product set is preserved when the catalogue is unchanged, and prices follow the selected sorting direction. | Project brief, A05, A06, A07, A13 and A16 (product owner answers: A05, A06, A07) | UI | No – manual |
 
 ### Scenario Coverage Summary
 
@@ -175,15 +183,15 @@ Assumptions will be reviewed after product owner clarification.
 | High | S01, S02, S03, S04, S05, S06, S13, S14, S18, S19, S22, S23 | Cover search accuracy, filtering, price boundaries and consistency between features. |
 | Medium | S07, S08, S09, S10, S11, S12, S15, S16, S17, S20, S21 | Cover sorting, search variations, feedback and basic response time observations. |
 
-The priorities will be reviewed after product owner clarification.
+Priorities reviewed after product owner clarification. Search and combined filtering remain the highest risks; performance and literal input handling now have clearer expectations.
 
-### Automation Selection
+### Automation Selection and Order
 
-| Scenario ID | Scenario | Decision | Reason |
+| Order / scenario ID | Scenario | Decision | Reason |
 |---|---|---|---|
-| S02 | Partial product search | Automate | Covers the highest-ranked risk through the UI. |
-| S03 | API product search | Automate | Verifies backend search accuracy and response information. |
-| S04 | Combined category and price filtering | Optional automation | Covers the second-highest risk but requires additional implementation. |
+| 1 – S02 | Partial product search | Automate | Covers the highest-ranked risk through the UI. |
+| 2 – S03 | API product search | Automate | Verifies backend search accuracy and response information. |
+| 3 – S04 | Combined category and price filtering | Optional automation | Covers the second-highest risk but requires additional implementation. |
 
 S02 and S03 will be prioritised to meet the minimum requirement of one UI and one API automated scenario.
 
@@ -206,12 +214,12 @@ Any scenarios that cannot be executed will be documented as coverage gaps.
 - Record any limitations when complete matching results cannot be independently established.
 - Record unavailable boundary test data as a coverage limitation.
 - Do not treat observed application behaviour as a confirmed requirement.
-- Do not assign a performance pass or fail result until an acceptable response time has been confirmed.
+- Assess repeated timings against the approximate two-second expectation, record conditions and investigate material delays.
 - Use reliable, user-facing UI locators.
 - Avoid unnecessary fixed waiting times.
 - Ensure automated tests can run independently.
 - Include meaningful assertions and capture failure evidence.
-- Review all assumptions after receiving product owner clarification.
+- Retain and review unresolved assumptions when further clarification becomes available.
 
 All 23 scenarios are currently planned scenarios, not completed test executions.
 
@@ -340,4 +348,12 @@ These improvements were identified through the workshop discussion and subsequen
 
 Direct feedback on my own presentation was not received because I did not get enough time to present.
 
-Product owner clarification remains pending.
+Product owner answers reviewed during Day 19 preparation. Remaining undecided requirements are documented in Section 3.
+
+### Day 19 plan changes
+
+- Updated confirmed requirement sources and retained unresolved assumptions.
+- Updated risk test ideas for combined filtering, special characters, performance and equal-price ordering.
+- Updated scenario sources and expected results for empty search, special characters and performance.
+- Confirmed automation order: S02, S03, then optional S04.
+- All 23 scenarios remain planned; no execution results have been recorded yet.

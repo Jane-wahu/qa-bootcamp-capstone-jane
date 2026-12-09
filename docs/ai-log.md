@@ -261,3 +261,113 @@ The two planned workshop improvements have been incorporated into the test plan.
 All 23 scenarios remain planned scenarios. Formal test execution has not yet been completed.
 
 Product owner clarification is still pending.
+
+
+
+---
+
+## Day 19 – Capstone Implementation and Validation
+
+Preparation started on 9 December 2026 ahead of the scheduled Day 19 activities on 10 December 2026.
+
+### 1. Product Owner Answers and Test Plan Review
+
+**AI prompts used (summarised):**
+
+- Help me review the product owner's answers in simple words.
+- Compare the confirmed requirements with my existing test plan.
+- Provide a complete updated test plan without removing yesterday's work.
+- Guide me through verifying the updated file.
+
+**Why I used AI:**
+
+I wanted to understand which assumptions had been confirmed and update my test plan before starting automation.
+
+**How I used the response:**
+
+AI helped draft my review of the product owner's answers, which I read and confirmed.
+
+AI also reviewed my existing test plan and prepared an updated version based on the confirmed requirements.
+
+**Changes made:**
+
+- Separated confirmed requirements from remaining assumptions.
+- Updated the expected results and requirement sources.
+- Confirmed that sorting applies across all result pages.
+- Updated the performance expectation to about two seconds under normal conditions.
+- Clarified the expected handling of special characters.
+- Updated the risk table.
+- Retained assumptions for undecided requirements.
+- Retained all 23 test scenarios.
+
+### 2. Automation Selection and Order
+
+**Automation order:**
+
+1. S02 – Partial product search through the UI.
+2. S03 – Product search through the API.
+3. S04 – Combined category and price filtering, optional automation.
+
+**Reason:**
+
+Search remains the highest-ranked risk because shoppers need to find the correct products.
+
+I will prioritise S02 and S03 because they cover the required UI and API automation.
+
+S04 will initially be tested manually and considered for automation if time allows.
+
+AI helped review and organise the automation order.
+
+### 3. Markdown Formatting Problem and Resolution
+
+**Problem encountered:**
+
+After replacing the test plan, the verification command returned zero scenarios instead of 23.
+
+The scenario content was present, but the Markdown table formatting was missing from the repository file.
+
+**How I resolved it:**
+
+- Checked the saved file using PowerShell.
+- Identified that the correctly formatted downloaded file had a duplicate .md extension.
+- Used the Copy-Item command to replace the repository file directly.
+- Reran the scenario verification command.
+- Reviewed the Git diff summary.
+
+**Verification results:**
+
+- Scenario count: 23
+- Files changed: 1
+- Insertions: 72
+- Deletions: 56
+
+**AI limitations:**
+
+The initial file replacement instructions did not preserve the Markdown formatting.
+
+AI initially repeated the verification command before identifying that the downloaded file and repository file were different.
+
+The problem was resolved by checking the actual file contents and copying the correctly formatted file directly.
+
+### 4. What I Learned
+
+- Product owner answers help turn assumptions into confirmed requirements.
+- Expected results must come from reliable sources rather than AI suggestions.
+- Sorting should be checked across all result pages.
+- An approximate performance requirement should not automatically be treated as a strict cutoff.
+- Checking the actual saved file is important when verification returns unexpected results.
+- Markdown formatting must be preserved when updating documentation.
+
+### 5. Current Status
+
+- Product owner answers reviewed.
+- Test plan updated.
+- Remaining assumptions documented.
+- Automation order confirmed.
+- All 23 scenarios verified in the test plan.
+- UI automation pending.
+- API automation pending.
+- Formal test execution pending.
+- GitHub backup pending.
+
+This log will be updated as Day 19 progresses.
