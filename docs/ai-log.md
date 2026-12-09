@@ -1221,4 +1221,214 @@ I want to improve my ability to write API verification commands independently, u
 - Slack updates at the appropriate times.
 
 The final release recommendation and README improvements will be completed during Day 20.
+## 29. Final CI Failures and AI-Assisted Investigation
+
+### Purpose
+
+To investigate why the automated suite failed in GitHub Actions after previously passing locally, in a fresh clone and in CI.
+
+### Initial Results
+
+GitHub Actions run 13 failed during two consecutive attempts.
+
+First attempt:
+
+- S02 and S03 reached the 30-second test timeout during catalogue retrieval.
+- The smoke test passed.
+- Overall result: 1 passed, 2 failed.
+
+Second attempt:
+
+- S03 and the smoke test passed.
+- S02 displayed nine products instead of the four expected matching products.
+- Five unrelated products were included.
+- Overall result: 2 passed, 1 failed.
+
+### AI Assistance
+
+I shared the failed CI results with AI to help investigate the failures.
+
+AI guided me through reviewing the following files:
+
+- tests/search-partial.spec.ts
+- pages/SearchPage.ts
+- playwright.config.ts
+- .github/workflows/playwright.yml
+
+I retrieved the actual file contents through the VS Code terminal and shared them for review.
+
+### AI Contributions
+
+AI identified two possible weaknesses:
+
+1. S02 and S03 both retrieve the complete catalogue from the live API. Concurrent execution may contribute to delayed API responses.
+2. The SearchPage method does not explicitly wait for the search API response. The search heading may update before the filtered products finish loading.
+
+AI also reviewed the existing product comparison assertion and recommended retaining it because it correctly detects missing and unexpected products.
+
+### Limitations of the AI Analysis
+
+AI could suggest possible explanations based on the available logs and code, but it could not establish the actual root cause.
+
+The unexpected products appeared consistent with unfiltered catalogue results, but this explanation was not confirmed through network evidence.
+
+The failures were therefore not classified as confirmed product defects.
+
+## 30. Controlled CI Configuration Change
+
+### Purpose
+
+To investigate whether reducing simultaneous API requests improves CI reliability.
+
+### AI Assistance
+
+AI recommended running the automated tests sequentially using one worker before making any changes to the test code.
+
+AI provided the complete updated GitHub Actions workflow and the commands for reviewing, committing and pushing the change.
+
+### Configuration Change
+
+Previous command:
+
+    npm test -- --reporter=list,html
+
+Updated command:
+
+    npm test -- --workers=1 --reporter=list,html
+
+### My Verification
+
+I updated the workflow file and reviewed the Git diff.
+
+The only functional change was the addition of --workers=1.
+
+I committed and pushed the change to the main branch.
+
+Commit: 2e98238
+
+Commit message: Run CI tests sequentially to reduce API concurrency
+
+The working tree was clean after the push.
+
+### Changes Deliberately Avoided
+
+- Removing or weakening assertions.
+- Introducing fixed waits.
+- Increasing test timeouts without further evidence.
+- Adding retries to hide intermittent failures.
+- Marking tests as expected failures without a confirmed product defect.
+
+The purpose was to investigate one change at a time.
+
+## 31. CI Recovery Verification
+
+### Actual Results
+
+GitHub Actions run 14 completed successfully.
+
+| Test | Result | Duration |
+|---|---|---|
+| S03 - API search | PASS | 2.5 seconds |
+| S02 - UI partial search | PASS | 5.1 seconds |
+| Smoke test | PASS | 1.6 seconds |
+
+- Workers: 1
+- Total tests: 3
+- Passed: 3
+- Failed: 0
+- Skipped: 0
+- Test execution duration: 10.7 seconds
+- Workflow duration: 1 minute 8 seconds
+
+Both search tests retrieved six catalogue pages containing 50 products.
+
+The expected and actual search results matched.
+
+### AI Assistance
+
+AI helped interpret the successful CI results and explained that one successful execution does not establish the root cause of the earlier failures.
+
+AI recommended retaining the single-worker configuration while documenting the remaining reliability risk.
+
+### Supporting Evidence
+
+- day19-final-ci-timeout-failure.png
+- day19-final-ci-search-mismatch.png
+- day19-ci-recovery-summary.png
+- day19-ci-recovery-tests-passed.png
+
+Successful CI execution:
+
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48408504295/job/148677301905
+
+## 32. Final Documentation Updates
+
+### AI Assistance
+
+AI drafted the updated defect report and the final CI investigation section for the test plan.
+
+The documentation was based on the existing repository files, terminal outputs and CI screenshots.
+
+### Documents Updated
+
+- docs/defects.md
+- docs/test-plan.md
+- docs/ai-log.md
+
+The CI failures were recorded as OBS-05 in the defect report.
+
+The earlier unsuccessful executions were preserved rather than removed from the testing history.
+
+The test plan was updated with the successful recovery results, remaining risks and the latest successful CI link.
+
+### Final Testing Status
+
+- Total planned scenarios: 23
+- Executed scenarios: 12
+- Passed scenarios at latest verification: 10
+- Partial passes: 2
+- Unexecuted scenarios: 11
+- Confirmed product defects: 0
+- Overall execution coverage: 52.2%
+- Latest automated suite: 3 passed
+
+The earlier fresh clone verification was completed using commit 16ae96d.
+
+A new fresh clone has not been performed following the CI configuration change.
+
+The final fresh clone verification remains scheduled for Day 20.
+
+## 33. What I Learned from the CI Investigation
+
+I learned that tests passing locally does not guarantee that they will always pass in CI.
+
+I also learned that:
+
+- A failed automated test does not automatically mean there is a product defect.
+- Concurrent requests may affect testing against a shared live environment.
+- Changing one configuration setting at a time makes investigations easier to evaluate.
+- A successful retry does not prove that an intermittent issue has been permanently resolved.
+- Strong assertions should be preserved even when they expose unexpected failures.
+- Previous failures should remain documented after a successful recovery.
+- AI suggestions should be checked against actual code, logs and execution results.
+
+The remaining automation reliability risk will be considered when preparing the final release recommendation.
+
+## 34. Updated Day 19 Preparation Status
+
+The practical testing, CI investigation and repository documentation updates have been prepared in advance of the scheduled Day 19 session.
+
+The latest verified CI execution is successful.
+
+The following activities remain pending:
+
+- Final documentation commit and CI verification.
+- Final Notion evidence and AI usage consolidation.
+- Scheduled Day 19 stand-up.
+- Live workshop participation.
+- Presentation and peer feedback.
+- Trainer feedback.
+
+No live workshop participation or feedback has been claimed before the scheduled session.
+
 

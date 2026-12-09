@@ -854,6 +854,180 @@ No workshop feedback has been recorded or claimed.
 - [API automated test](../tests/search-api.spec.ts)
 - [Successful CI workflow](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48399397582)
 
+## Final CI Investigation and Recovery - Day 19
+
+### 1. Background
+
+The original local automated suite, fresh clone verification and GitHub Actions run 12 completed successfully.
+
+However, after committing the final Day 19 documentation, GitHub Actions run 13 failed during two consecutive attempts.
+
+These failures required further investigation before the automated suite could be considered successfully verified again.
+
+### 2. CI Failure Results
+
+| Execution | S02 - UI Search | S03 - API Search | Smoke Test | Overall Result |
+|---|---|---|---|---|
+| CI run 12 | PASS | PASS | PASS | 3 passed |
+| CI run 13 - Attempt 1 | FAIL | FAIL | PASS | 1 passed, 2 failed |
+| CI run 13 - Attempt 2 | FAIL | PASS | PASS | 2 passed, 1 failed |
+| CI run 14 | PASS | PASS | PASS | 3 passed |
+
+During the first attempt, S02 and S03 reached the 30-second test timeout while retrieving catalogue products.
+
+During the second attempt, S02 returned nine displayed products instead of the four expected matching products.
+
+The five additional products did not match the partial search term.
+
+### 3. Investigation
+
+The UI automated test, SearchPage object, Playwright configuration and GitHub Actions workflow were reviewed.
+
+The existing assertion correctly compared the complete set of displayed product names against the expected matching products.
+
+Two possible reliability issues were identified:
+
+- Concurrent catalogue requests from S02 and S03 may contribute to delayed API responses.
+- The UI search heading may update before the filtered product results finish loading.
+
+The underlying cause was not conclusively established.
+
+The failures were documented as OBS-05 in defects.md rather than classified as confirmed product defects.
+
+### 4. Corrective Action
+
+The GitHub Actions workflow was updated to run the automated tests sequentially using one worker.
+
+Previous command:
+
+    npm test -- --reporter=list,html
+
+Updated command:
+
+    npm test -- --workers=1 --reporter=list,html
+
+Commit: 2e98238
+
+The original automated test code and assertions were preserved.
+
+No fixed waits, additional retries, increased timeouts or expected-failure annotations were introduced.
+
+### 5. Successful CI Recovery
+
+| Verification | Result |
+|---|---|
+| Workflow | Playwright Tests #14 |
+| Commit | 2e98238 |
+| Branch | main |
+| Workers | 1 |
+| Total automated tests | 3 |
+| Passed | 3 |
+| Failed | 0 |
+| Skipped | 0 |
+| Test execution duration | 10.7 seconds |
+| Workflow duration | 1 minute 8 seconds |
+| Playwright report upload | Successful |
+| CI status | SUCCESS |
+
+### 6. Individual Automated Test Results
+
+| Scenario | Expected Result | Actual Result | Duration | Status |
+|---|---|---|---|---|
+| S03 - API search | All matching products returned with valid prices | Four matching products returned, with names and prices matching the catalogue | 2.5 seconds | PASS |
+| S02 - UI partial search | All matching product names displayed without unrelated products | Four expected product names displayed | 5.1 seconds | PASS |
+| Smoke test | Toolshop home page loads successfully | Home page loaded successfully | 1.6 seconds | PASS |
+
+Both search tests successfully retrieved six catalogue pages containing 50 products.
+
+The expected and actual search results matched.
+
+### 7. Updated Scenario Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Total planned scenarios | 23 |
+| High-priority scenarios | 12 |
+| High-priority scenarios executed | 12 |
+| Manual scenarios executed | 10 |
+| Automated scenarios executed | 2 |
+| Passed scenarios at latest verification | 10 |
+| Partial passes | 2 |
+| Failed scenarios at latest verification | 0 |
+| Unexecuted scenarios | 11 |
+| Confirmed product defects | 0 |
+| Overall execution coverage | 52.2% |
+
+The earlier automated failures remain documented even though the latest execution passed.
+
+The smoke test is an additional automated check and is not counted as one of the 23 planned scenarios.
+
+### 8. Remaining Automation Reliability Risk
+
+The sequential CI execution completed successfully.
+
+However, one successful execution does not prove that concurrent requests caused the previous failures or that the issue has been permanently resolved.
+
+If the failures occur again, further investigation should include:
+
+- Catalogue API response times.
+- UI search network responses.
+- Search result synchronisation.
+- Live environment stability.
+
+The single-worker configuration will be retained for now.
+
+### 9. Fresh Clone Verification Status
+
+The earlier fresh clone verification was completed successfully using commit 16ae96d.
+
+All three automated tests passed in 12.1 seconds.
+
+The subsequent workflow change only affected GitHub Actions execution settings. The automated test code was not changed.
+
+A new fresh clone verification has not been performed following this workflow change.
+
+The final fresh clone verification remains scheduled for Day 20.
+
+### 10. Updated Release Readiness
+
+The required UI and API automated tests have passed locally, in a fresh clone and in the latest sequential CI execution.
+
+However, the following risks remain:
+
+- Two partially verified high-priority price boundary scenarios.
+- Eleven unexecuted medium-priority scenarios.
+- Unverified multi-page sorting behaviour.
+- Undecided equal-price sorting behaviour.
+- Intermittent API errors.
+- Changing live catalogue data.
+- Intermittent CI failures with an unconfirmed root cause.
+
+The successful CI recovery improves confidence in the current automated suite but does not remove the remaining testing risks.
+
+The final release recommendation will be prepared during Day 20.
+
+### 11. Supporting Evidence
+
+- day19-final-ci-timeout-failure.png
+- day19-final-ci-search-mismatch.png
+- day19-ci-recovery-summary.png
+- day19-ci-recovery-tests-passed.png
+
+Evidence location: Notion - Fresh Clone and Final CI Verification - Day 19.
+
+### 12. Supporting Links
+
+- [Defect report and confidence gaps](defects.md)
+- [AI usage log](ai-log.md)
+- [UI automated test](../tests/search-partial.spec.ts)
+- [API automated test](../tests/search-api.spec.ts)
+- [CI workflow](../.github/workflows/playwright.yml)
+- [Earlier successful CI run 12](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48399397582)
+- [Successful CI recovery run 14](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48408504295/job/148677301905)
+
+This section supersedes the earlier final CI status recorded in this test plan.
+
+
 
 
 
