@@ -512,3 +512,467 @@ To reduce the risk of further interruptions, I will avoid unnecessary local test
 Both compulsory automated tests have passed individually.
 
 This log will be updated as the remaining capstone activities are completed.
+
+
+### 10. Full Automated Suite and CI Verification
+
+**Purpose:**
+
+To verify that the automated UI test, API test and smoke test work together locally and in GitHub Actions.
+
+**AI prompts (summarised):**
+
+- Guide me through checking my GitHub Actions results.
+- Help me understand the test execution logs.
+- Guide me through running the complete automated suite.
+- Explain the GitHub Actions warning.
+
+**How AI helped:**
+
+AI guided me through checking the workflow status, expanding the execution logs and verifying the number of passed tests.
+
+**Actual results:**
+
+- Local automated suite: 3 tests passed.
+- Local execution time: 18.2 seconds.
+- GitHub Actions run number 8: Successful.
+- CI automated tests: 3 passed.
+- Playwright HTML report artifact generated successfully.
+
+**AI limitations and decisions:**
+
+A GitHub Actions warning about Node.js 20 was identified. The warning did not prevent the workflow from passing.
+
+I did not change the workflow dependencies because the existing workflow was working and unnecessary changes could introduce additional problems.
+
+The successful CI result relates to the earlier commit. The latest documentation commit still requires CI verification.
+
+**What I learned:**
+
+A test passing individually does not guarantee that the entire suite will pass. Both local and CI execution should be checked.
+
+
+### 11. S04 – Combined Category and Price Filtering
+
+**AI prompts (summarised):**
+
+- Guide me through testing category and price filters together.
+- Help me compare the filtered results with the category baseline.
+- Help me investigate the unusual product in the Hammer category.
+
+**How AI helped:**
+
+AI provided the manual testing steps, helped compare product names and prices, and guided the investigation of the unusual product.
+
+**Actual results:**
+
+- Category: Hammer.
+- Price range: $1–$20.
+- Category baseline: 8 products.
+- Expected filtered products: 6.
+- Actual filtered products: 6.
+- Products incorrectly included: 0.
+
+An unusual product with a pliers image appeared under the Hammer category. Its description identified it as a synthetic product provisioned by Test Data Orchestration.
+
+**Classification:**
+
+Test data anomaly. No filtering defect was confirmed.
+
+**Result:** PASS.
+
+**What I learned:**
+
+An unusual product image does not automatically mean that category filtering is broken. I should investigate the underlying product information before reporting a defect.
+
+
+### 12. S05 – Price Boundary Testing and API Error Investigation
+
+**AI prompts (summarised):**
+
+- Help me retrieve all catalogue products and identify suitable boundary values.
+- Explain the HTTP 500 errors.
+- Help me correct the PowerShell pagination command.
+- Help me compare expected products with the UI results.
+
+**How AI helped:**
+
+AI generated PowerShell commands for retrieving catalogue products, checking prices and identifying products within the selected range.
+
+**Problem identified:**
+
+The initial pagination command encountered HTTP 500 errors.
+
+The original command could potentially reuse a previous response after a failed request, making the collected results unreliable.
+
+**Correction:**
+
+AI provided a revised command using try/catch, ErrorAction Stop and a short delay between requests.
+
+The unreliable initial results were discarded.
+
+The revised command successfully retrieved all six catalogue pages.
+
+The reason for the initial HTTP 500 errors was not established. The successful retry does not prove that the delay fixed the underlying issue.
+
+**Actual results:**
+
+- Selected price range: $12–$20.
+- Expected matching products: 14.
+- Actual matching products: 14.
+- UI pages checked: 2.
+- Missing products: 0.
+- Products outside the range: 0.
+
+**Limitation:**
+
+No products priced exactly $12 or $20 were available in the inspected catalogue.
+
+The inclusive boundary requirement could not be fully verified.
+
+**Result:** PARTIAL PASS.
+
+**What I learned:**
+
+A failed API request should not be ignored when collecting test data.
+
+A test should also not receive a full pass when an important part of its expected behaviour remains unverified.
+
+
+### 13. S06 – UI and API Search Consistency
+
+**AI prompts (summarised):**
+
+- Guide me through comparing UI and API search results.
+- Generate a command to retrieve products matching pliers.
+- Help me compare product names and prices.
+
+**How AI helped:**
+
+AI generated the API request command and helped compare the results against the UI.
+
+**Actual results:**
+
+- Search term: pliers.
+- UI results: 4 products.
+- API results: 4 products.
+- Missing products: 0.
+- Unexpected products: 0.
+- Price differences: 0.
+
+The UI and API returned the same product names and prices.
+
+**Result:** PASS.
+
+**Limitation:**
+
+Only one search term and one results page were verified.
+
+**What I learned:**
+
+Comparing the number of products alone is not enough. The actual product names and prices should also match.
+
+
+### 14. S01 – Full Product Name Search
+
+**AI prompts (summarised):**
+
+- Guide me through testing a full product name.
+- Help me verify the expected result.
+
+**How AI helped:**
+
+AI provided the manual testing steps and helped document the observed result.
+
+**Actual results:**
+
+- Search term: Combination Pliers.
+- Products returned: 1.
+- Product name: Combination Pliers.
+- Price: $14.15.
+
+**Result:** PASS.
+
+
+### 15. S13 and S18 – UI and API Category Filtering
+
+**AI prompts (summarised):**
+
+- Guide me through testing the Hammer category.
+- Generate a PowerShell command that retrieves the category ID dynamically.
+- Help me verify that every returned product belongs to the correct category.
+- Help me investigate the incorrect category verification results.
+
+**How AI helped:**
+
+AI generated commands to retrieve categories, identify the Hammer category dynamically and retrieve its products.
+
+**First AI-generated command problem:**
+
+The initial Invoke-WebRequest command produced a PowerShell security warning because UseBasicParsing was not included.
+
+I cancelled the command and used the corrected version.
+
+**Second AI-generated command problem:**
+
+The initial verification checked category_id.
+
+This was incorrect because the API response contained category information inside a nested category object.
+
+The incorrect verification reported seven products as belonging to the wrong category.
+
+**Correction:**
+
+The actual JSON response was inspected using ConvertTo-Json.
+
+The verification was corrected to check category.id instead of category_id.
+
+The corrected verification used the existing API response.
+
+**Actual results:**
+
+- HTTP status: 200.
+- UI category products: 7.
+- API category products: 7.
+- Incorrect category products after correction: 0.
+
+**Classification:**
+
+The incorrect category results were caused by the verification command, not a confirmed product defect.
+
+**Results:**
+
+- S13: PASS.
+- S18: PASS.
+
+**What I learned:**
+
+AI can generate commands that look correct but use fields that do not exist in the actual response.
+
+I should inspect the response structure before trusting AI-generated validation logic.
+
+
+### 16. S14 – Search Combined with Filters
+
+**AI prompts (summarised):**
+
+- Guide me through testing search, category and price filters together.
+- Help me investigate why the initial results were unexpected.
+
+**How AI helped:**
+
+AI provided the testing sequence and helped identify that the initial search might not have been submitted.
+
+**Correction:**
+
+The search was submitted before applying the category and price filters.
+
+The active search heading was checked to confirm that the search was applied.
+
+**Actual results:**
+
+- Search term: claw.
+- Search baseline: 3 products.
+- Category: Hammer.
+- Price range: $1–$20.
+- Expected combined results: 2.
+- Actual combined results: 2.
+
+The product priced at $20.14 was correctly excluded.
+
+**Result:** PASS.
+
+**What I learned:**
+
+Before reporting unexpected behaviour, I should confirm that every required test action was actually performed.
+
+
+### 17. S19 – API Price Range Filtering
+
+**AI prompts (summarised):**
+
+- Generate a PowerShell command to test API price filtering.
+- Retrieve all matching pages.
+- Check whether returned products are within the selected price range.
+- Check whether products exist at the exact boundary values.
+
+**How AI helped:**
+
+AI generated the pagination and price verification commands.
+
+**Actual results:**
+
+- API parameter: between=price,10,20.
+- Last HTTP status: 200.
+- Pages retrieved: 2.
+- Reported products: 17.
+- Retrieved products: 17.
+- Lowest price: $10.07.
+- Highest price: $18.63.
+- Products outside the range: 0.
+- Products priced exactly $10: 0.
+- Products priced exactly $20: 0.
+
+**Limitation:**
+
+Exact boundary inclusivity could not be confirmed using the returned products.
+
+**Result:** PARTIAL PASS.
+
+**What I learned:**
+
+All returned products being within a range does not prove that products at the exact minimum and maximum values would be included.
+
+
+### 18. S22 and S23 – Sorting with Active Search and Filters
+
+**AI prompts (summarised):**
+
+- Guide me through checking name sorting with an active search.
+- Guide me through checking price sorting with active category and price filters.
+- Help me compare ascending and descending results.
+
+**How AI helped:**
+
+AI provided the testing steps and helped compare the order of the returned products.
+
+**S22 actual results:**
+
+- Search term: pliers.
+- Products returned: 4.
+- Name ascending: Correct.
+- Name descending: Correct.
+- Matching product set preserved: Yes.
+
+**S23 actual results:**
+
+- Category: Hammer.
+- Price range: $1–$20.
+- Products returned: 6.
+- Price ascending: Correct.
+- Price descending: Correct.
+- Active filters preserved: Yes.
+
+**Results:**
+
+- S22: PASS.
+- S23: PASS.
+
+**Limitations:**
+
+Both scenarios were verified using single-page result sets.
+
+Sorting across multiple pages and sorting products with equal prices remain unverified.
+
+**What I learned:**
+
+Sorting tests should check both the order of products and whether the original matching product set remains unchanged.
+
+
+### 19. Documentation and GitHub Backup
+
+**AI prompts (summarised):**
+
+- Help me document the manual execution results in my test plan.
+- Help me prepare my consolidated Notion deliverable.
+- Tell me which screenshots to save and where to place them.
+- Guide me through verifying, committing and pushing my work.
+
+**How AI helped:**
+
+AI drafted the manual execution records, organised the Notion documentation, provided screenshot names and placement instructions, and generated Git commands.
+
+AI also helped calculate the overall testing coverage and identify remaining confidence gaps.
+
+**My practical contributions:**
+
+- Executed the manual UI testing steps.
+- Ran the PowerShell API commands.
+- Captured and shared actual test results.
+- Saved the required evidence screenshots.
+- Applied the corrected verification commands.
+- Updated the repository documentation.
+- Committed and pushed the changes.
+- Created the consolidated Notion page and uploaded the evidence.
+
+**Documentation commits:**
+
+- 577efe8: Document S04 S05 and S06 manual testing results.
+- 239f3d2: Document remaining high-priority manual testing results.
+
+**Notion deliverable:**
+
+Manual Testing and High-Priority Scenario Results – Day 19.
+
+The consolidated page contains 20 screenshots supporting the manual testing activities.
+
+
+### 20. AI Contributions and Limitations
+
+AI contributed to:
+
+- Planning the testing sequence.
+- Drafting and improving automated test code.
+- Generating PowerShell commands.
+- Investigating unexpected results.
+- Comparing expected and actual results.
+- Drafting test execution records.
+- Preparing Notion documentation.
+- Organising evidence screenshots.
+- Generating Git commands.
+- Identifying testing limitations and remaining risks.
+
+**Examples of incorrect or incomplete AI assistance:**
+
+1. The initial catalogue pagination command did not safely handle failed requests.
+2. The initial Invoke-WebRequest command omitted UseBasicParsing.
+3. The category verification command checked category_id instead of the nested category.id field.
+4. The initial S02 automated test checked whether returned names matched the search but did not adequately verify whether all expected matching products were returned.
+
+These issues were investigated and corrected using actual execution results and response information.
+
+**What I learned:**
+
+AI-generated code, commands and documentation should be checked against actual evidence.
+
+AI can help me work faster, but a generated command or explanation is not proof that a requirement has passed.
+
+I should continue improving my ability to understand and independently verify the commands and tests I execute.
+
+
+### 21. Updated Testing Status
+
+- Total planned scenarios: 23.
+- High-priority scenarios: 12.
+- High-priority scenarios executed: 12.
+- Passed scenarios: 10.
+- Partial passes: 2.
+- Remaining unexecuted scenarios: 11.
+- Overall execution coverage: 52.2%.
+- Confirmed product defects: 0.
+- Required automated UI test: Passed.
+- Required automated API test: Passed.
+- Full local automated suite: 3 tests passed.
+- Earlier GitHub Actions execution: Successful.
+- Latest manual testing documentation: Pushed to main.
+- Consolidated manual testing Notion page: Completed.
+
+**Remaining confidence gaps:**
+
+- Exact price boundary inclusivity.
+- Sorting across multiple pages.
+- Sorting products with equal prices.
+- Eleven unexecuted medium-priority scenarios.
+- Unknown cause of the intermittent HTTP 500 errors.
+
+**Remaining Day 19 activities:**
+
+- Final defect and confidence gap documentation.
+- Fresh clone verification.
+- Latest GitHub Actions verification.
+- Consolidated AI usage Notion documentation.
+- Workshop participation and feedback status confirmation.
+- Final deliverable review.
+- End-of-day update.
+
+This status reflects the work completed at this point and does not represent final release approval.
