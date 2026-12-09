@@ -734,6 +734,127 @@ Sorting was verified on a single page of results. Equal-price sorting and sortin
 - day19-s23-price-ascending.png
 - day19-s23-price-descending.png
 
+## Final Day 19 Execution Status
+
+### Overall Testing Summary
+
+| Metric | Result |
+|---|---:|
+| Total planned scenarios | 23 |
+| High-priority scenarios | 12 |
+| High-priority scenarios executed | 12 |
+| Manual scenarios executed | 10 |
+| Automated scenarios executed | 2 |
+| Passed scenarios | 10 |
+| Partial passes | 2 |
+| Failed scenarios | 0 |
+| Unexecuted scenarios | 11 |
+| Confirmed product defects | 0 |
+| Overall execution coverage | 52.2% |
+
+The smoke test provides additional automated coverage but is not counted as one of the 23 planned scenarios.
+
+### Automated Suite Verification
+
+| Verification | Result |
+|---|---|
+| Original local automated suite | 3 passed |
+| Fresh clone setup check | PASS |
+| Fresh clone automated suite | 3 passed |
+| Fresh clone execution time | 12.1 seconds |
+| GitHub Actions run 12 | Success |
+| CI automated tests | 3 passed |
+| CI execution time | 6.6 seconds |
+| Playwright report artifact | Generated successfully |
+
+Verified CI commit: 16ae96d.
+
+CI workflow:
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48399397582
+
+These results supersede the earlier pending execution and CI statuses recorded in this test plan.
+
+### Partially Verified Scenarios
+
+| Scenario | Status | Reason |
+|---|---|---|
+| S05 | PARTIAL PASS | Exact UI price boundary inclusivity could not be verified using the available test data. |
+| S19 | PARTIAL PASS | Exact API price boundary inclusivity could not be verified using the returned products. |
+
+### Unexecuted Scenarios
+
+The following medium-priority scenarios remain unexecuted:
+
+| Scenario | Status |
+|---|---|
+| S07 | NOT RUN |
+| S08 | NOT RUN |
+| S09 | NOT RUN |
+| S10 | NOT RUN |
+| S11 | NOT RUN |
+| S12 | NOT RUN |
+| S15 | NOT RUN |
+| S16 | NOT RUN |
+| S17 | NOT RUN |
+| S20 | NOT RUN |
+| S21 | NOT RUN |
+
+Testing was prioritised according to risk and available time, with high-priority scenarios executed first.
+
+These scenarios remain coverage gaps and must not be treated as passed.
+
+### Defects and Remaining Risks
+
+No confirmed product defects were identified during the executed scenarios.
+
+The following confidence gaps remain:
+
+- Exact price boundary inclusivity.
+- Sorting across multiple pages.
+- Sorting products with equal prices.
+- Eleven unexecuted medium-priority scenarios.
+- Intermittent API HTTP 500 errors with an unknown cause.
+- Changing live catalogue data.
+
+Further details are documented in [defects.md](defects.md).
+
+### Fresh Clone Verification
+
+The repository was successfully cloned into a separate folder.
+
+Dependencies were installed, the environment file was created from the provided template, and the setup check passed.
+
+All three automated tests passed without manually copying files from the original project.
+
+The README contains outdated starter-project information. The actual repository URL and fresh clone folder name were substituted during verification.
+
+README improvements are scheduled for Day 20.
+
+### Release Readiness
+
+The required automated UI and API tests have passed locally, in a fresh clone and in GitHub Actions.
+
+However, not all release criteria have been fully satisfied because two high-priority scenarios remain partially verified and eleven medium-priority scenarios remain unexecuted.
+
+The final release recommendation will be prepared during Day 20 using the available testing evidence and documented risks.
+
+### Workshop Status
+
+The practical testing and documentation were prepared in advance of the scheduled Day 19 session.
+
+Live workshop participation, presentation and peer feedback remain pending until the scheduled session.
+
+No workshop feedback has been recorded or claimed.
+
+### Supporting Documentation
+
+- [Defect report and confidence gaps](defects.md)
+- [AI usage log](ai-log.md)
+- [UI automated test](../tests/search-partial.spec.ts)
+- [API automated test](../tests/search-api.spec.ts)
+- [Successful CI workflow](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48399397582)
+
+
 
 
 

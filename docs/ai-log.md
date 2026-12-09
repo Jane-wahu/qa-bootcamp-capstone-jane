@@ -976,3 +976,249 @@ I should continue improving my ability to understand and independently verify th
 - End-of-day update.
 
 This status reflects the work completed at this point and does not represent final release approval.
+
+### 22. Defect Documentation and Confidence Gaps
+
+**AI prompts (summarised):**
+
+- Help me document the unexpected results encountered during testing.
+- Help me distinguish product defects from test execution errors.
+- Prepare the defect report and remaining confidence gaps.
+
+**How AI helped:**
+
+AI drafted the complete defects.md file using the actual testing results and previous investigations.
+
+The report distinguishes between intermittent API errors, test data anomalies, incorrect verification commands and suspected test execution errors.
+
+**Actual outcome:**
+
+- No confirmed product defects.
+- Two partially verified high-priority scenarios.
+- Eleven unexecuted medium-priority scenarios.
+- Remaining confidence gaps documented.
+
+**GitHub commit:** 16ae96d
+
+**What I learned:**
+
+Finding no confirmed defects does not mean that the application is defect-free. Testing limitations and unexecuted scenarios must also be communicated.
+
+
+### 23. Fresh Clone Verification
+
+**AI prompts (summarised):**
+
+- Guide me through cloning my repository into a separate folder.
+- Help me follow the existing README instructions.
+- Explain the dependency installation warning.
+- Help me verify the setup and automated test results.
+
+**How AI helped:**
+
+AI reviewed the existing README, identified outdated instructions and guided me through the fresh clone process one command at a time.
+
+**Commands executed:**
+
+- git clone
+- npm install
+- npx playwright install chromium
+- cp .env.example .env
+- npm run check
+- npm test
+
+**Actual results:**
+
+- Repository cloned successfully.
+- Eleven packages installed.
+- Zero vulnerabilities reported by npm.
+- Environment file created from the provided template.
+- Setup check returned HTTP 200 and 50 products.
+- Setup verification passed.
+- All three automated tests passed.
+- Total automated execution time: 12.1 seconds.
+
+**README limitations identified:**
+
+- Outdated Week 2 starter title.
+- Incorrect statement that the repository contains no tests.
+- Placeholder repository URL.
+- Incorrect project folder name.
+- Outdated folder descriptions.
+- Missing testing coverage and confidence gaps.
+- npm install used instead of npm ci.
+
+The actual repository URL and a separate folder name were substituted during verification.
+
+The existing Chromium installation was available on my laptop, so installation on a completely new machine was not independently verified.
+
+**Installation warning:**
+
+npm displayed a warning about the esbuild installation script.
+
+No additional script permissions were approved because the setup and tests completed successfully.
+
+**Decision:**
+
+README improvements were deferred to Day 20 repository tidy-up.
+
+**What I learned:**
+
+A working project should also have accurate setup instructions so another person can reproduce the results.
+
+
+### 24. Latest GitHub Actions Verification
+
+**AI prompts (summarised):**
+
+- Guide me through checking the latest GitHub Actions workflow.
+- Help me verify the individual test results.
+- Tell me which screenshots to capture for submission.
+
+**How AI helped:**
+
+AI guided me through the workflow summary and test execution logs.
+
+**Actual results:**
+
+- Workflow run: 12.
+- Verified commit: 16ae96d.
+- Branch: main.
+- Workflow status: Success.
+- Total workflow duration: 43 seconds.
+- Test job duration: 40 seconds.
+- Automated tests passed: 3.
+- Automated execution time: 6.6 seconds.
+- Playwright report artifact: 195 KB.
+
+**Workflow link:**
+
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48399397582
+
+**CI warning:**
+
+A Node.js 20 deprecation warning was present.
+
+The warning did not prevent the workflow from passing.
+
+No workflow dependency changes were made.
+
+**Evidence captured:**
+
+- day19-fresh-clone-tests-passed.png
+- day19-final-ci-tests-passed.png
+- day19-final-ci-summary.png
+
+**Notion deliverable:**
+
+Fresh Clone and Final CI Verification – Day 19.
+
+**Limitation:**
+
+The verified workflow relates to commit 16ae96d. A subsequent documentation commit will require another CI status check.
+
+
+### 25. Final Test Plan Status Update
+
+**AI prompts (summarised):**
+
+- Help me update the final execution status in the test plan.
+- Summarise completed testing and remaining coverage gaps.
+- Help me distinguish successful automated execution from overall release readiness.
+
+**How AI helped:**
+
+AI drafted the final execution summary, automated verification results, unexecuted scenario list, confidence gaps and release readiness notes.
+
+The summary was appended to the existing test plan without deleting previous execution records.
+
+**Final testing results:**
+
+- Planned scenarios: 23.
+- Executed scenarios: 12.
+- Manual scenarios executed: 10.
+- Automated scenarios executed: 2.
+- Passed scenarios: 10.
+- Partial passes: 2.
+- Failed scenarios: 0.
+- Unexecuted scenarios: 11.
+- Execution coverage: 52.2%.
+- Confirmed product defects: 0.
+
+The additional smoke test is not counted as one of the 23 planned scenarios.
+
+**What I learned:**
+
+Passing the automated suite does not automatically mean that every release requirement has been satisfied.
+
+
+### 26. Workshop and Feedback Status
+
+The practical testing and documentation were prepared in advance of the official Day 19 session.
+
+The following activities remain pending until the scheduled session:
+
+- Morning stand-up.
+- Midday Slack update.
+- Live afternoon workshop.
+- Workshop presentation and discussion.
+- Giving and receiving peer feedback.
+- Trainer feedback.
+
+No workshop attendance, presentation or feedback has been claimed.
+
+AI initially treated the workshop as an activity that might already have happened. I corrected this because the official Day 19 session had not started.
+
+
+### 27. Overall AI Reflection
+
+AI assisted throughout Day 19 with planning, automated test code, manual testing instructions, API commands, troubleshooting, result interpretation, Git commands and documentation.
+
+AI also helped draft the Notion deliverables and organise the evidence screenshots.
+
+I executed the practical tests, captured the actual results, applied corrections, saved the evidence and updated the repository.
+
+**Important lessons:**
+
+- AI-generated commands should be checked against actual API responses.
+- Unexpected results should be investigated before reporting product defects.
+- Test data should be retrieved dynamically where possible.
+- Failed requests should be handled properly.
+- Testing limitations should be documented instead of claiming complete coverage.
+- Successful local tests should also be verified in CI and a fresh clone.
+- AI-generated documentation must reflect what actually happened.
+
+**Future improvements:**
+
+I want to improve my ability to write API verification commands independently, understand nested JSON responses, design stronger boundary tests and review automated assertions before executing them.
+
+
+### 28. Prepared Day 19 Deliverable Status
+
+**Completed:**
+
+- Product owner review.
+- Updated test plan.
+- Automation selection.
+- Required UI automation.
+- Required API automation.
+- Local automated suite verification.
+- High-priority manual testing.
+- Manual testing evidence and Notion documentation.
+- Defect report and confidence gaps.
+- Fresh clone verification.
+- Successful CI verification for commit 16ae96d.
+- Fresh clone and CI Notion documentation.
+- Updated test plan execution summary.
+- Repository AI usage documentation.
+
+**Pending:**
+
+- Final documentation commit and CI verification.
+- Consolidated AI usage Notion page.
+- Final deliverable review.
+- Scheduled Day 19 live activities and feedback.
+- Slack updates at the appropriate times.
+
+The final release recommendation and README improvements will be completed during Day 20.
+
