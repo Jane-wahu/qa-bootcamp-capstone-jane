@@ -404,3 +404,108 @@ Screenshots are stored in the corresponding Day 19 Notion deliverables.
 ### Current Release Status
 
 A final release recommendation cannot yet be made because the remaining high-priority scenarios, full suite execution and final CI verification are pending.
+### S04 – Manual Execution Result
+
+- Status: PASS
+- Category: Hammer
+- Price range: $1–$20
+- Baseline products: 8
+- Expected matching products: 6
+- Actual matching products: 6
+- Missing eligible baseline products: 0
+- Incorrectly included products: 0
+- Products above $20 correctly excluded: 2
+
+**Investigation:**
+
+The baseline contained a synthetic product named TDO 38f6c26f, priced at $49.99, with a pliers image but an assigned Hammer category. Its description confirmed that it was provisioned by Test Data Orchestration.
+
+**Classification:**
+
+Test-data anomaly. No confirmed filtering defect.
+
+**Limitations:**
+
+Completeness was checked against the displayed category baseline. Exact price-boundary inclusivity was not verified.
+
+**Evidence:**
+
+- day19-s04-combined-filter-results.png
+- day19-s04-hammer-category-baseline.png
+- day19-s04-category-anomaly-investigation.png
+
+Evidence is stored for the Day 19 manual testing deliverable.
+
+### S05 – Manual Execution Result
+
+- Status: PARTIAL PASS
+- Selected price range: $12–$20
+- Catalogue pages checked: 6
+- Catalogue products checked: 50
+- Expected matching products: 14
+- Actual matching products: 14
+- Page 1 results: 9
+- Page 2 results: 5
+- Missing expected products: 0
+- Incorrectly included products: 0
+
+**Boundary observations:**
+
+- Claw Hammer ($11.48) was correctly excluded.
+- Pliers ($12.01) was correctly included.
+- Claw Hammer with Fiberglass Handle ($20.14) was correctly excluded.
+- Adjustable Wrench ($20.33) was correctly excluded.
+
+**Limitations:**
+
+No whole-number product prices were found in the retrieved catalogue. Near-boundary filtering passed, but exact boundary inclusivity remains unverified.
+
+**API failure investigation:**
+
+Two HTTP 500 Internal Server Error responses occurred during the initial catalogue retrieval.
+
+The diagnostic retry successfully retrieved all six catalogue pages with a two-second delay between requests.
+
+Classification: Intermittent API/server error. The failure was not reproduced during the retry, and the root cause remains unconfirmed.
+
+**Evidence:**
+
+- day19-s05-api-500-initial-error.png
+- day19-s05-api-recovery-success.png
+- day19-s05-price-boundary-page1.png
+- day19-s05-price-boundary-page2.png
+
+### S06 – Manual Execution Result
+
+- Status: PASS
+- Search term: pliers
+- Requirement source: A10 (test plan assumption)
+- UI price range: $0–$200
+- UI category and brand filters: None selected
+- API endpoint: GET /products/search?q=pliers&page=1
+- UI result count: 4
+- API result count: 4
+- API result pages: 1
+- Missing products: 0
+- Unexpected products: 0
+- Price differences: 0
+
+| Product | UI Price | API Price | Result |
+|---|---:|---:|---|
+| Combination Pliers | $14.15 | $14.15 | PASS |
+| Pliers | $12.01 | $12.01 | PASS |
+| Long Nose Pliers | $14.24 | $14.24 | PASS |
+| Slip Joint Pliers | $9.17 | $9.17 | PASS |
+
+**Conclusion:**
+
+The UI and API returned the same four products with identical names and prices. No search consistency defect was identified.
+
+**Limitations:**
+
+Consistency was verified using one search term with a single page of results. Other search terms and multi-page results remain unverified.
+
+**Evidence:**
+
+- day19-s06-ui-search-results.png
+- day19-s06-api-search-results.png
