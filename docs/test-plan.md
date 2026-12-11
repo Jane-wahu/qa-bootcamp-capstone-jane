@@ -1027,7 +1027,92 @@ Evidence location: Notion - Fresh Clone and Final CI Verification - Day 19.
 
 This section supersedes the earlier final CI status recorded in this test plan.
 
+## Final Scenario Execution Status - Day 20
 
+Date: 11 December 2026
+
+This table consolidates the actual execution status of all 23 planned scenarios based on the testing completed during Day 19.
+
+| ID | Test scenario | Execution method | Final result |
+|---|---|---|---|
+| S01 | Full product name search | Manual | PASS |
+| S02 | Partial product name search | Automated - UI | PASS |
+| S03 | API search | Automated - API | PASS |
+| S04 | Combined category and price filtering | Manual | PASS |
+| S05 | Price boundary filtering | Manual | PARTIAL PASS |
+| S06 | UI and API search consistency | Manual | PASS |
+| S07 | Search for a nonexistent product | Not executed | NOT RUN |
+| S08 | Sort products by price ascending | Not executed | NOT RUN |
+| S09 | Case-insensitive search | Not executed | NOT RUN |
+| S10 | Empty search | Not executed | NOT RUN |
+| S11 | Search with extra spaces | Not executed | NOT RUN |
+| S12 | Search with special characters | Not executed | NOT RUN |
+| S13 | Category filtering | Manual | PASS |
+| S14 | Search combined with filters | Manual | PASS |
+| S15 | Sort products by name ascending | Not executed | NOT RUN |
+| S16 | Sort products by name descending | Not executed | NOT RUN |
+| S17 | Sort products by price descending | Not executed | NOT RUN |
+| S18 | API category filtering | Manual | PASS |
+| S19 | API price range filtering | Manual | PARTIAL PASS |
+| S20 | API sorting | Not executed | NOT RUN |
+| S21 | Basic response time | Not executed | NOT RUN |
+| S22 | Sorting with an active search | Manual | PASS |
+| S23 | Sorting with active category and price filters | Manual | PASS |
+
+### Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Total planned scenarios | 23 |
+| Automated scenarios | 2 |
+| Manual scenarios executed | 10 |
+| Total executed scenarios | 12 |
+| Passed scenarios | 10 |
+| Partial passes | 2 |
+| Failed scenarios at latest verification | 0 |
+| Not executed | 11 |
+| Confirmed product defects | 0 |
+| Execution coverage | 52.2% |
+
+### Automation Completion
+
+The two required automated scenarios were implemented:
+
+- S02: Partial product name search using Playwright UI automation.
+- S03: Product search using Playwright API automation.
+
+An additional smoke test verifies that the Toolshop home page loads successfully.
+
+The Day 20 repository review identified no unfinished test markers, skipped tests, expected failures or exclusive tests in the existing test files.
+
+S04 was completed manually rather than automated.
+
+### Reasons for Remaining Gaps
+
+- S05 and S19 received partial passes because the available product data did not allow exact price boundary inclusivity to be verified.
+- The eleven medium-priority scenarios were not executed because testing focused on the high-priority scenarios within the available time.
+- Multi-page sorting and equal-price sorting behaviour remain unverified.
+- The root cause of the earlier intermittent API and CI failures remains unconfirmed.
+
+The unexecuted scenarios must not be treated as passed.
+
+### Latest Available CI Evidence
+
+The final Day 19 documentation commit was f50e15f.
+
+GitHub Actions run 15 completed successfully with all three automated tests passing using one worker.
+
+This was the second consecutive successful CI run following the change to sequential execution.
+
+The successful runs improve confidence in the automated suite but do not prove that the earlier intermittent failures have been permanently resolved.
+
+[Day 19 final successful CI execution](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48410795724/job/148685511935)
+
+### Final Verification Status
+
+The final Day 20 fresh clone and CI verification are pending at the time of this update.
+
+The release recommendation will consider the completed testing, remaining coverage gaps and final verification evidence.
 
 
 

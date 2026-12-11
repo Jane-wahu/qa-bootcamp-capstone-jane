@@ -1,71 +1,127 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp Capstone – Toolshop
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+## Project Overview
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+This project tests the product search, filtering and sorting features of the Toolshop website using manual testing and Playwright automation with TypeScript.
 
-There are no tests in this repo. You will write them during the week.
+The aim is to identify risks, verify requirements and provide evidence for a release recommendation.
 
 ## Prerequisites
 
-Install these before you start:
+- Node.js (current LTS version)
+- Git
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+## How to Run the Tests
 
-## Setup
+Clone this repository and open the project folder:
 
-Run these steps in order from a terminal.
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane
 
-1. Clone the repo and open the folder:
+Run the following three commands from the project folder:
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
 
-2. Install the dependencies:
+The tests use the standard live Toolshop environment.
 
-   ```bash
-   npm install
-   ```
+- Website: https://practicesoftwaretesting.com
+- API: https://api.practicesoftwaretesting.com
 
-3. Install the Chromium browser for Playwright:
+Optional environment settings are available in `.env.example`.
 
-   ```bash
-   npx playwright install chromium
-   ```
+Never commit your personal `.env` file.
 
-4. Copy `.env.example` to `.env`:
+## Automated Test Coverage
 
-   ```bash
-   cp .env.example .env
-   ```
+| Test file | Scenario | Coverage |
+|---|---|---|
+| `tests/smoke.spec.ts` | Smoke test | Verifies that the Toolshop home page loads successfully. |
+| `tests/search-partial.spec.ts` | S02 | Verifies that partial search returns all expected matching product names for the selected search term. |
+| `tests/search-api.spec.ts` | S03 | Verifies API search results, matching product names and valid prices against the product catalogue. |
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+## Manual Test Coverage
 
-5. Check that your setup works:
+Manual testing covered:
 
-   ```bash
-   npm run check
-   ```
+- Full product name search.
+- Category filtering.
+- Combined category and price filtering.
+- Price range filtering.
+- UI and API search result comparison.
+- Search combined with filters.
+- API category and price filtering.
+- Name sorting with an active search.
+- Price sorting with active filters.
 
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
+## Scenario Execution Summary
 
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+| Result | Number of scenarios |
+|---|---:|
+| Total planned scenarios | 23 |
+| Automated scenarios | 2 |
+| Manually tested scenarios | 10 |
+| Passed | 10 |
+| Partial passes | 2 |
+| Not executed | 11 |
 
-## Folders
+The smoke test is additional to the 23 planned scenarios.
 
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+## Known Defects and Observations
 
-## Scripts
+No confirmed product defects were identified during the executed scenarios.
 
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+Intermittent API and CI failures were observed and investigated.
+
+CI was configured to run tests sequentially to reduce concurrent API requests. Two consecutive successful CI runs followed this change, but the original root cause has not been confirmed.
+
+There are currently no tests marked as expected failures using `test.fail()`.
+
+See [Defect Report and Confidence Gaps](docs/defects.md) for details.
+
+## Coverage Limitations
+
+The following areas remain unverified or only partially verified:
+
+- Exact inclusive price boundaries due to limited test data.
+- Eleven medium-priority scenarios that were not executed.
+- Sorting across multiple result pages.
+- Equal-price sorting behaviour.
+- Mobile and accessibility testing.
+- Search performance under different conditions.
+- Long-term stability of the intermittent API and CI failures.
+
+The automated suite covers selected high-priority scenarios and does not represent complete feature coverage.
+
+## Project Structure
+
+| Folder or file | Purpose |
+|---|---|
+| `tests/` | Automated UI, API and smoke tests. |
+| `pages/` | Page Object Model classes. |
+| `docs/` | Test plan, defect reports and AI usage documentation. |
+| `scripts/` | Environment and API connectivity checks. |
+| `.github/workflows/` | GitHub Actions CI configuration. |
+| `playwright.config.ts` | Playwright test configuration. |
+
+## Continuous Integration
+
+GitHub Actions runs the automated tests using Chromium.
+
+Tests run sequentially in CI, and the Playwright HTML report is uploaded as an artifact.
+
+[View GitHub Actions](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions)
+
+## Supporting Documentation
+
+- [Test Plan](docs/test-plan.md)
+- [Defect Report](docs/defects.md)
+- [AI Usage Log](docs/ai-log.md)
+
+## Author
+
+Jane W. Kitavi
+
+QA Bootcamp – Week 4 Capstone
