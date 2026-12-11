@@ -1,9 +1,9 @@
-# Defect Report and Confidence Gaps
+﻿# Defect Report and Confidence Gaps
 
 ## 1. Testing Information
 
 - Project: Toolshop Search, Filtering and Sorting
-- Testing dates: 9-10 December 2026
+- Testing dates: 9-11 December 2026
 - Environment: Live Toolshop practice website
 - Website: https://practicesoftwaretesting.com
 - API: https://api.practicesoftwaretesting.com
@@ -278,6 +278,176 @@ If the issue occurs again, investigate the UI search network response, catalogue
 
 https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48408504295/job/148677301905
 
+### OBS-06 - Day 20 Fresh Clone UI Search Timeout
+
+**Related scenario:** S02
+
+**Environment:**
+
+- Windows local fresh clone
+- Playwright Chromium
+- Commit: ac3e19f
+- Live Toolshop website and API
+
+**Steps:**
+
+1. Clone the repository into a new folder.
+2. Run npm ci.
+3. Run npx playwright install chromium.
+4. Run npm test.
+5. Review the failed test and Playwright error context.
+
+**Expected result:**
+
+The partial search for "pli" should display all four matching products without unrelated products.
+
+**Actual result:**
+
+- S03 API search passed.
+- The smoke test passed.
+- S02 exceeded the 30-second test timeout.
+- The product-name locator did not find a visible product.
+- Overall result: 2 passed, 1 failed.
+- Total execution time: 31.6 seconds.
+
+**Investigation:**
+
+The Playwright error context showed that the search heading displayed "Searched for: pli".
+
+However, product names were missing, several product headings were empty, and the category and brand options were not populated.
+
+The failure occurred at line 70 of tests/search-partial.spec.ts while waiting for the first product name to become visible.
+
+Possible causes include delayed API responses, incomplete product loading or UI synchronisation issues.
+
+The underlying cause was not established.
+
+**Controlled recovery:**
+
+The suite was executed sequentially using:
+
+    npm test -- --workers=1
+
+All three tests passed in 28.5 seconds.
+
+The catalogue contained 50 products across six pages. The expected and actual search results contained four matching products.
+
+No test code, assertions or timeouts were changed.
+
+**Classification:** Intermittent UI search and automated execution reliability issue.
+
+**Status:** Successful recovery observed. Root cause remains unresolved.
+
+**Impact:**
+
+Customers might experience missing or delayed search results if the observed behaviour also occurs during normal shopping.
+
+The automated test failure alone does not establish whether the underlying problem is in the product, test synchronisation or live environment.
+
+**Evidence:**
+
+- day20-final-fresh-clone-test-failure.png
+- day20-fresh-clone-sequential-tests-passed.png
+
+### OBS-07 - Recurring CI Search Result Mismatch
+
+**Related scenario:** S02
+
+**Environment:**
+
+- GitHub Actions
+- Ubuntu runner
+- Playwright Chromium
+- Commit: ac3e19f
+- Workflow: Playwright Tests #17
+- Sequential execution using one worker
+
+**Expected result:**
+
+The UI should return only the four products matching the partial search term "pli".
+
+**Actual result - Attempt 1:**
+
+- S03 API search passed.
+- The smoke test passed.
+- S02 failed at the product comparison assertion.
+- Expected matching products: 4.
+- Actual displayed products: 9.
+- Overall result: 2 passed, 1 failed.
+- Total test execution time: 15.1 seconds.
+
+**Unexpected products:**
+
+- Bolt Cutters
+- Claw Hammer
+- Claw Hammer with Shock Reduction Grip
+- Hammer
+- Thor Hammer
+
+**Investigation:**
+
+The mismatch was similar to the failure observed during Day 19 CI run 13.
+
+The failure occurred despite sequential execution being enabled.
+
+This shows that sequential execution has not eliminated the intermittent reliability issue.
+
+The existing assertion was retained because it correctly detected unexpected products.
+
+**Controlled recovery - Attempt 2:**
+
+The same workflow was rerun once without changing the code.
+
+| Test | Result | Duration |
+|---|---|---|
+| S03 - API search | PASS | 4.6 seconds |
+| S02 - UI partial search | PASS | 5.9 seconds |
+| Smoke test | PASS | 345 milliseconds |
+
+- Overall result: 3 passed.
+- Workers: 1.
+- Test execution duration: 14.8 seconds.
+- Workflow duration: 1 minute 18 seconds.
+- Catalogue pages checked: 7.
+- Catalogue products checked: 55.
+- Expected matching products: 4.
+- Actual matching products: 4.
+
+The catalogue had changed since the earlier local execution, which contained 50 products across six pages.
+
+Dynamic catalogue retrieval allowed the tests to calculate the expected results without relying on a fixed product count.
+
+**Classification:** Recurring intermittent UI search and CI reliability issue.
+
+**Status:** Successful recovery observed, but the issue remains unresolved.
+
+**Impact:**
+
+Intermittent search results reduce confidence in release readiness and make it difficult to distinguish product failures from test or environment problems.
+
+**Recommended next actions:**
+
+- Investigate the UI search network response.
+- Compare catalogue and search request durations.
+- Investigate whether the search heading updates before the filtered results are ready.
+- Capture network and browser diagnostic evidence during future failures.
+- Retain the existing product comparison assertions.
+- Avoid treating a successful rerun as proof of a permanent fix.
+
+**Evidence:**
+
+- day20-ci-run17-test-failure.png
+- day20-ci-run17-recovery-summary.png
+- day20-ci-run17-recovery-tests-passed.png
+
+**CI execution:**
+
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827
+
+**Failed first attempt:**
+
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827/job/149886752885
+
 ## 4. Testing Summary
 
 | Metric | Result |
@@ -292,7 +462,7 @@ https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48408504295/
 | Confirmed product defects | 0 |
 | Overall execution coverage | 52.2% |
 
-The scenario results reflect the latest successful verification. Earlier intermittent automated failures are retained under OBS-05.
+The scenario results reflect the latest successful verification. Earlier and recurring intermittent automated failures are retained under OBS-05, OBS-06 and OBS-07. S02 passed at the latest verification but remains intermittently unreliable.
 
 The smoke test is an additional automated environment check and is not counted as one of the 23 planned scenarios.
 
@@ -306,8 +476,8 @@ The smoke test is an additional automated environment check and is not counted a
 | Equal-price sorting | S23 | Products with identical prices may have inconsistent ordering. | Confirm the expected tie-breaking behaviour with the product owner. |
 | Intermittent API errors | S05 | Catalogue retrieval may occasionally fail. | Monitor for recurrence and investigate if reproduced. |
 | Changing catalogue data | S04, S13, S18 | Expected product counts may change between executions. | Retrieve current test data dynamically before comparisons. |
-| Intermittent CI failures | S02, S03 | Automated results may be unreliable when API or UI responses are delayed. | Retain sequential CI execution and investigate further if failures recur. |
-| UI search synchronisation | S02 | The test may observe catalogue products before filtered results finish loading. | Investigate the search network response if the mismatch recurs. |
+| Intermittent CI failures | S02, S03 | Automated results may be unreliable when API or UI responses are delayed. | Retain sequential execution as a mitigation and investigate the recurring failures using network and browser diagnostic evidence. |
+| UI search synchronisation | S02 | The test may observe catalogue products before filtered results finish loading. | Investigate the search network response and product rendering because the mismatch has recurred. |
 | Unexecuted medium-priority scenarios | S07, S08, S09, S10, S11, S12, S15, S16, S17, S20, S21 | Additional defects may remain undiscovered. | Execute the remaining scenarios in risk order. |
 
 ## 6. Outstanding Product Owner Decisions
@@ -329,13 +499,15 @@ However, two high-priority scenarios remain partially verified because exact pri
 
 Sorting was also verified using single-page result sets, leaving multi-page sorting behaviour unverified.
 
-The automated suite passed during local testing, fresh clone verification and the latest sequential CI execution.
+The automated suite passed during the latest sequential local execution and the second attempt of CI run 17.
 
-However, two unsuccessful CI attempts occurred before the successful recovery. The underlying cause remains unconfirmed, and long-term test reliability has not been established.
+However, the initial Day 20 fresh clone execution and the first attempt of CI run 17 both failed. These failures occurred without changes to the automated test code.
+
+The successful recovery executions do not establish that the underlying reliability issue has been permanently resolved.
 
 No confirmed product defects were identified, but the current evidence does not establish that every release requirement has passed.
 
-The remaining risks should be considered when preparing the final release recommendation.
+The current release recommendation is HOLD because exact price boundary requirements remain partially verified and intermittent search reliability issues require further investigation.
 
 ## 8. Supporting Documentation
 
@@ -348,3 +520,5 @@ The remaining risks should be considered when preparing the final release recomm
 - Successful recovery CI execution: https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48408504295/job/148677301905
 - Manual testing evidence: Notion - Manual Testing and High-Priority Scenario Results - Day 19
 - CI investigation evidence: Notion - Fresh Clone and Final CI Verification - Day 19
+- Release recommendation: [release-recommendation.md](release-recommendation.md)
+- Day 20 CI verification: https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827

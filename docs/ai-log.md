@@ -1430,5 +1430,535 @@ The following activities remain pending:
 - Trainer feedback.
 
 No live workshop participation or feedback has been claimed before the scheduled session.
+# Day 20 - Final Verification, Release Recommendation and Handover
+
+Date: 11 December 2026
+
+## 35. Interview Preparation and Group Exercise
+
+### Purpose
+
+To understand how to approach unclear requirements, prioritise testing and explain QA decisions during an interview.
+
+### Prompt Summary
+
+- What should I answer in my group?
+- What questions should we ask the Product Owner?
+- What should come first?
+- What should we automate?
+
+### AI Assistance
+
+AI helped identify unclear requirements in the group ordering and payment exercise.
+
+The discussion included:
+
+- Equal payment splitting compared with individual payments.
+- Payment deadlines and delayed payment confirmations.
+- Duplicate payment risks.
+- Order cancellation and payment recalculation.
+- Prioritising important payment-related scenarios for automation.
+
+AI also helped organise the interview preparation notes.
+
+### What I Learned
+
+Requirements should be clarified before test cases are written.
+
+Scenarios involving payments and financial calculations should receive high priority because mistakes can directly affect customers.
+
+Not every scenario needs to be automated.
+
+## 36. Repository Review and README Preparation
+
+### Purpose
+
+To prepare the repository for someone else to clone, understand and execute the tests.
+
+### Prompt Summary
+
+I requested step-by-step guidance on reviewing the repository and completing the final documentation.
+
+### AI Assistance
+
+AI provided PowerShell and Git commands to:
+
+- Confirm the repository location and branch.
+- Check the working tree.
+- Review the existing automated test files.
+- Search for unfinished test markers.
+- Review the README.
+- Verify documentation changes.
+
+AI drafted the updated README using the actual repository structure and completed testing results.
+
+### Verification
+
+The repository contained three automated tests:
+
+- S02 - UI partial search.
+- S03 - API search.
+- Toolshop smoke test.
+
+The review found no matching unfinished test markers, skipped tests, exclusive tests or expected-failure annotations.
+
+The README was updated to explain:
+
+- Installation and execution commands.
+- Automated and manual testing coverage.
+- Known observations.
+- Coverage limitations.
+- Repository structure.
+- Supporting documentation.
+
+### What I Learned
+
+A README should describe the actual project rather than retain outdated starter instructions.
+
+Someone unfamiliar with the repository should be able to understand what was tested and how to execute the tests.
+
+## 37. Final Scenario Execution Status
+
+### Purpose
+
+To ensure that all planned scenarios had an accurate execution status.
+
+### AI Assistance
+
+AI helped consolidate the existing manual and automated testing results into a final scenario execution table.
+
+The table was based on the previously recorded testing evidence.
+
+### Verified Results
+
+- Total planned scenarios: 23.
+- Automated scenarios: 2.
+- Manual scenarios executed: 10.
+- Total executed scenarios: 12.
+- Passed scenarios at latest verification: 10.
+- Partial passes: 2.
+- Not executed: 11.
+- Confirmed product defects: 0.
+- Execution coverage: 52.2%.
+
+S05 and S19 remained partial passes because exact price boundary inclusivity could not be fully verified.
+
+### What I Learned
+
+A partially verified requirement should not be reported as a complete pass.
+
+Unexecuted scenarios must remain clearly identified.
+
+## 38. Release Recommendation Preparation
+
+### Purpose
+
+To compare the completed testing against the agreed release criteria.
+
+### Prompt Summary
+
+I requested guidance on preparing a release recommendation supported by the actual testing evidence.
+
+### AI Assistance
+
+AI helped compare the available evidence against the three release options:
+
+- Ship.
+- Hold.
+- Ship with known risks.
+
+AI drafted the release recommendation and helped explain the remaining functional and reliability risks.
+
+### Recommendation
+
+HOLD (Conditional).
+
+The main reason for the initial recommendation was that two high-priority price boundary scenarios remained partially verified.
+
+The recommendation was later updated to include the recurring Day 20 search reliability failures.
+
+### What I Learned
+
+A release recommendation should be based on the quality and completeness of the evidence, not only the number of passing tests.
+
+A green automated test run does not automatically mean that all release criteria have been met.
+
+## 39. Handover Presentation Preparation
+
+### Purpose
+
+To prepare a short presentation explaining the testing completed, findings, risks and release recommendation.
+
+### AI Assistance
+
+AI helped organise the presentation into five sections:
+
+1. Release recommendation.
+2. What was tested and why.
+3. Findings and supporting evidence.
+4. Remaining coverage gaps and risks.
+5. Recommended next actions.
+
+AI also drafted a speaking script and suggested which repository documents and test evidence to display.
+
+### Status
+
+The presentation outline and speaking script were prepared.
+
+The rehearsal and recording were postponed.
+
+No completed presentation recording or peer feedback is claimed in this entry.
+
+### What I Learned
+
+A QA handover should communicate the recommendation clearly and support it with evidence.
+
+The audience should understand what was tested, what remains uncertain and what should happen next.
+
+## 40. Final Fresh Clone Verification
+
+### Purpose
+
+To verify that the repository could be cloned and executed in a separate folder.
+
+### AI Assistance
+
+AI provided the commands for cloning the repository, installing dependencies and running the automated tests.
+
+The verification was performed using commit ac3e19f.
+
+### Commands Executed
+
+    npm ci
+    npx playwright install chromium
+    npm test
+
+### Initial Results
+
+- S02: FAIL.
+- S03: PASS.
+- Smoke test: PASS.
+- Overall result: 2 passed, 1 failed.
+- Execution duration: 31.6 seconds.
+
+S02 reached the 30-second test timeout while waiting for the first product name to become visible.
+
+### AI-Assisted Investigation
+
+AI guided the inspection of the Playwright error-context.md file.
+
+The error context showed:
+
+- An active search heading for "pli".
+- Missing product names.
+- Empty product headings.
+- Unpopulated category and brand options.
+
+AI identified possible explanations involving API response delays, product loading and UI synchronisation.
+
+These were treated as possible causes rather than confirmed findings.
+
+### Supporting Evidence
+
+- day20-final-fresh-clone-test-failure.png
+
+### What I Learned
+
+A fresh clone can reveal problems that were not observed during earlier successful executions.
+
+Error context should be inspected before changing test code.
+
+## 41. Sequential Local Recovery
+
+### Purpose
+
+To determine whether the automated suite could complete successfully when executed sequentially.
+
+### AI Assistance
+
+AI recommended changing one execution variable by running the suite with one worker.
+
+### Command Executed
+
+    npm test -- --workers=1
+
+### Results
+
+- Total tests: 3.
+- Passed: 3.
+- Failed: 0.
+- Execution duration: 28.5 seconds.
+- Catalogue pages checked: 6.
+- Catalogue products checked: 50.
+- Expected matching products: 4.
+- Actual matching products: 4.
+
+No test code, assertions or timeouts were changed.
+
+### Supporting Evidence
+
+- day20-fresh-clone-sequential-tests-passed.png
+
+### What I Learned
+
+Sequential execution can reduce simultaneous requests to the live environment.
+
+However, a successful sequential execution does not establish that concurrency caused the earlier failure.
+
+## 42. Day 20 CI Failure Investigation
+
+### Purpose
+
+To investigate the failed GitHub Actions execution.
+
+### AI Assistance
+
+AI helped interpret the workflow logs and compare the failure with the earlier Day 19 CI investigation.
+
+### Actual Results
+
+Workflow: Playwright Tests #17, attempt 1.
+
+Commit: ac3e19f.
+
+- S03: PASS.
+- Smoke test: PASS.
+- S02: FAIL.
+- Overall result: 2 passed, 1 failed.
+- Expected matching products: 4.
+- Actual displayed products: 9.
+
+The five unexpected products were:
+
+- Bolt Cutters.
+- Claw Hammer.
+- Claw Hammer with Shock Reduction Grip.
+- Hammer.
+- Thor Hammer.
+
+The failure occurred despite the workflow using one worker.
+
+The same unexpected product names had appeared during an earlier CI failure.
+
+### Investigation Decision
+
+The existing product comparison assertion was retained because it detects both missing and unexpected products.
+
+No fixed waits, increased timeouts, weakened assertions or expected-failure annotations were introduced.
+
+### Supporting Evidence
+
+- day20-ci-run17-test-failure.png
+
+Failed CI execution:
+
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827/job/149886752885
+
+### What I Learned
+
+The recurrence showed that sequential execution had not eliminated the reliability issue.
+
+The original cause remained unconfirmed.
+
+## 43. Controlled CI Recovery
+
+### Purpose
+
+To check whether the same workflow could complete successfully without code changes.
+
+### AI Assistance
+
+AI recommended one controlled rerun of the existing workflow.
+
+### Results
+
+Workflow: Playwright Tests #17, attempt 2.
+
+- Workers: 1.
+- Total tests: 3.
+- Passed: 3.
+- Failed: 0.
+- Test execution duration: 14.8 seconds.
+- Workflow duration: 1 minute 18 seconds.
+- Catalogue pages checked: 7.
+- Catalogue products checked: 55.
+- Expected matching products: 4.
+- Actual matching products: 4.
+
+The Playwright HTML report was uploaded successfully.
+
+### Supporting Evidence
+
+- day20-ci-run17-recovery-summary.png
+- day20-ci-run17-recovery-tests-passed.png
+
+CI workflow:
+
+https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827
+
+### What I Learned
+
+The live catalogue contained 55 products during CI compared with 50 during the earlier local execution.
+
+Dynamic test data retrieval is useful when testing against a changing catalogue.
+
+The successful rerun does not prove that the intermittent failure has been permanently resolved.
+
+## 44. Final Repository Documentation
+
+### Purpose
+
+To ensure that the final documentation accurately reflected the completed testing and outstanding risks.
+
+### AI Assistance
+
+AI drafted the final documentation updates using the existing repository files, terminal outputs and GitHub Actions evidence.
+
+The following documents were updated:
+
+- README.md.
+- docs/defects.md.
+- docs/test-plan.md.
+- docs/release-recommendation.md.
+- docs/ai-log.md.
+
+### README Updates
+
+The recommended test execution command was changed to:
+
+    npm test -- --workers=1
+
+The README was updated to explain the Day 20 failures, recovery results, limitations and release recommendation.
+
+### Defect Report Updates
+
+Two additional observations were documented:
+
+- OBS-06 - Day 20 Fresh Clone UI Search Timeout.
+- OBS-07 - Recurring CI Search Result Mismatch.
+
+The previous five observations were preserved.
+
+The new observations were not classified as confirmed product defects because their underlying cause remained unconfirmed.
+
+### Test Plan Updates
+
+The final verification results were appended without removing the previous scenario tables or manual testing evidence.
+
+### Release Recommendation Updates
+
+The HOLD recommendation was retained.
+
+The final recommendation included both the incomplete price boundary verification and recurring search reliability issues.
+
+### What I Learned
+
+Documentation should preserve unsuccessful executions as well as successful ones.
+
+Removing failed results after a successful retry would give an incomplete picture of testing reliability.
+
+## 45. AI Corrections and Limitations
+
+### Repository Location
+
+During the documentation review, the terminal was still pointing to the fresh clone folder.
+
+The terminal output was checked, and the original repository location was confirmed before editing the documentation.
+
+This reinforced the importance of checking the working directory before making changes.
+
+### Formatting Correction
+
+The AI-generated release recommendation contained trailing spaces on three lines.
+
+Git identified these through:
+
+    git diff --check
+
+AI provided a PowerShell command to remove the trailing whitespace.
+
+The command was executed, and the formatting errors were no longer reported.
+
+### Unconfirmed Root Cause
+
+AI suggested possible explanations for the intermittent failures, including concurrent requests and UI synchronisation.
+
+The Day 20 CI failure occurred despite sequential execution.
+
+Therefore, the earlier concurrency explanation could not be accepted as a confirmed root cause.
+
+Sequential execution was retained as a mitigation rather than described as a permanent fix.
+
+### AI Limitations
+
+AI could help interpret the supplied evidence, suggest commands and draft documentation.
+
+However, AI could not independently establish the underlying cause of the intermittent failures from the available logs.
+
+The actual terminal outputs, browser observations and CI results remained the basis for reporting the outcomes.
+
+## 46. Overall AI Usage Reflection
+
+Throughout the capstone, AI assisted with:
+
+- Understanding and clarifying requirements.
+- Preparing test scenarios and prioritising risks.
+- Drafting and reviewing automated tests.
+- Preparing API verification commands.
+- Investigating unexpected results.
+- Interpreting terminal outputs and CI logs.
+- Preparing repository documentation.
+- Organising Notion evidence.
+- Drafting the release recommendation.
+- Preparing the handover presentation.
+- Providing step-by-step guidance throughout the project.
+
+AI generated substantial portions of the code suggestions, commands and documentation used during the project.
+
+I executed the practical steps, supplied the observed results, reviewed the suggested changes and saved the supporting evidence.
+
+The testing results were based on actual executions rather than assumed successful outcomes.
+
+### Important Lessons
+
+- AI-generated commands should be checked against actual API response structures.
+- AI-generated tests should be reviewed for weak or incomplete assertions.
+- AI-generated documentation should be checked for accuracy and formatting.
+- Possible explanations should not be reported as confirmed root causes without evidence.
+- Successful retries should not erase earlier failures.
+- Release decisions should reflect outstanding risks and incomplete requirements.
+
+In future projects, I intend to use AI as a supporting tool while continuing to develop my own test design, debugging and decision-making skills.
+
+## 47. Day 20 Repository Status
+
+### Latest Verified Testing Results
+
+- Total planned scenarios: 23.
+- Executed scenarios: 12.
+- Passed at latest verification: 10.
+- Partial passes: 2.
+- Not executed: 11.
+- Confirmed product defects: 0.
+- Execution coverage: 52.2%.
+- Latest sequential local execution: 3 passed.
+- Latest CI recovery execution: 3 passed.
+- Release recommendation: HOLD.
+
+The fresh clone and CI verification results relate to commit ac3e19f.
+
+### Remaining Activities at the Time of This Entry
+
+- Commit and push the final documentation.
+- Verify the CI execution for the final documentation commit.
+- Complete the final repository verification.
+- Complete the Day 20 Notion evidence.
+- Submit the repository and required supporting evidence.
+- Rehearse and record the handover presentation.
+- Complete the remaining reflection and feedback activities.
+
+The intermittent search reliability issue remains unresolved.
+
+The successful recovery executions have been documented without claiming that the underlying issue has been permanently fixed.
 
 

@@ -1114,6 +1114,196 @@ The final Day 20 fresh clone and CI verification are pending at the time of this
 
 The release recommendation will consider the completed testing, remaining coverage gaps and final verification evidence.
 
+## Final Fresh Clone and CI Verification - Day 20
+
+Date: 11 December 2026
+
+### 1. Verification Objective
+
+The objective was to confirm that the repository could be cloned into a new folder, dependencies installed successfully and the automated tests executed using the documented instructions.
+
+The final verification also checked the GitHub Actions workflow and identified any remaining reliability risks.
+
+### 2. Fresh Clone Setup
+
+- Repository: qa-bootcamp-capstone-jane
+- Branch: main
+- Verified commit: ac3e19f
+- Fresh clone folder: qa-bootcamp-capstone-jane-final-check
+- Environment: Windows and Playwright Chromium
+
+The following commands were executed:
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Dependency installation completed successfully with zero reported vulnerabilities.
+
+### 3. Initial Fresh Clone Results
+
+| Test | Result |
+|---|---|
+| S02 - UI partial search | FAIL |
+| S03 - API search | PASS |
+| Smoke test | PASS |
+
+- Total tests: 3
+- Passed: 2
+- Failed: 1
+- Execution duration: 31.6 seconds
+
+S02 reached the 30-second test timeout while waiting for the first product name to become visible.
+
+The Playwright error context showed an active search heading but missing product names and empty product headings.
+
+The underlying cause was not confirmed.
+
+Evidence: day20-final-fresh-clone-test-failure.png
+
+### 4. Sequential Local Verification
+
+The suite was executed again using one worker:
+
+```bash
+npm test -- --workers=1
+```
+
+| Test | Result |
+|---|---|
+| S02 - UI partial search | PASS |
+| S03 - API search | PASS |
+| Smoke test | PASS |
+
+- Total tests: 3
+- Passed: 3
+- Failed: 0
+- Execution duration: 28.5 seconds
+- Catalogue pages checked: 6
+- Catalogue products checked: 50
+- Expected matching products: 4
+- Actual matching products: 4
+
+No test code, assertions or timeouts were changed.
+
+Evidence: day20-fresh-clone-sequential-tests-passed.png
+
+### 5. Final CI Verification
+
+GitHub Actions run 17 executed the automated suite against commit ac3e19f.
+
+| Execution | Passed | Failed | Result |
+|---|---:|---:|---|
+| Run 17 - Attempt 1 | 2 | 1 | FAIL |
+| Run 17 - Attempt 2 | 3 | 0 | PASS |
+
+During the first attempt, S02 returned nine displayed products instead of the four expected matching products.
+
+Five unrelated products were displayed.
+
+The failure occurred despite sequential execution being enabled.
+
+The same workflow was rerun once without changing the test code.
+
+### 6. Successful CI Recovery Results
+
+| Test | Result | Duration |
+|---|---|---|
+| S03 - API search | PASS | 4.6 seconds |
+| S02 - UI partial search | PASS | 5.9 seconds |
+| Smoke test | PASS | 345 milliseconds |
+
+- Workers: 1
+- Total tests: 3
+- Passed: 3
+- Failed: 0
+- Test execution duration: 14.8 seconds
+- Workflow duration: 1 minute 18 seconds
+- Catalogue pages checked: 7
+- Catalogue products checked: 55
+- Expected matching products: 4
+- Actual matching products: 4
+
+The Playwright HTML report was uploaded successfully.
+
+The catalogue contained more products than during the earlier local execution. Dynamic catalogue retrieval allowed the tests to calculate the expected results using current data.
+
+Evidence:
+
+- day20-ci-run17-test-failure.png
+- day20-ci-run17-recovery-summary.png
+- day20-ci-run17-recovery-tests-passed.png
+
+### 7. Final Scenario Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Total planned scenarios | 23 |
+| High-priority scenarios | 12 |
+| Automated scenarios | 2 |
+| Manual scenarios executed | 10 |
+| Total executed scenarios | 12 |
+| Passed at latest verification | 10 |
+| Partial passes | 2 |
+| Failed at latest verification | 0 |
+| Not executed | 11 |
+| Confirmed product defects | 0 |
+| Execution coverage | 52.2% |
+
+The smoke test is additional to the 23 planned scenarios.
+
+S02 passed during the latest verification but remains intermittently unreliable.
+
+S05 and S19 remain partial passes because exact price boundary inclusivity was not fully verified.
+
+### 8. Remaining Risks
+
+- Exact minimum and maximum price boundaries remain partially verified.
+- Eleven medium-priority scenarios remain unexecuted.
+- Intermittent UI search failures occurred during local and CI execution.
+- Sequential execution has not eliminated the reliability issue.
+- Multi-page sorting remains unverified.
+- Equal-price sorting behaviour remains unconfirmed.
+- Mobile, accessibility and broader performance testing remain outstanding.
+
+A successful rerun does not prove that an intermittent issue has been permanently resolved.
+
+### 9. Release Recommendation
+
+**HOLD**
+
+The main search, filtering and sorting features demonstrated expected behaviour during successful executions.
+
+However, two high-priority price boundary scenarios remain partially verified, and recurring search reliability issues reduce confidence in release readiness.
+
+Further investigation and suitable boundary test data are required before recommending release.
+
+### 10. Recommended Next Actions
+
+1. Obtain products priced exactly at the selected minimum and maximum boundaries.
+2. Complete S05 and S19 using suitable test data.
+3. Investigate the recurring UI search failures using network and browser diagnostic evidence.
+4. Retain the existing product comparison assertions.
+5. Execute the remaining medium-priority scenarios in risk order.
+6. Confirm outstanding requirements with the product owner.
+7. Repeat release verification after addressing the remaining risks.
+
+### 11. Supporting Evidence
+
+- [Defect Report](defects.md)
+- [Release Recommendation](release-recommendation.md)
+- [AI Usage Log](ai-log.md)
+- [UI Automated Test](../tests/search-partial.spec.ts)
+- [API Automated Test](../tests/search-api.spec.ts)
+- [Day 20 CI Run 17](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827)
+- [Day 20 Failed CI Attempt](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827/job/149886752885)
+
+This section supersedes the earlier pending Day 20 verification status.
+
+The fresh clone and CI results above relate to commit ac3e19f. Verification of the final documentation commit remains pending.
+
 
 
 

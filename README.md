@@ -22,8 +22,10 @@ Run the following three commands from the project folder:
 ```bash
 npm ci
 npx playwright install chromium
-npm test
+npm test -- --workers=1
 ```
+
+Sequential execution is recommended to reduce concurrent requests to the live environment and match the CI configuration. It does not guarantee that intermittent failures will not occur.
 
 The tests use the standard live Toolshop environment.
 
@@ -63,23 +65,50 @@ Manual testing covered:
 | Total planned scenarios | 23 |
 | Automated scenarios | 2 |
 | Manually tested scenarios | 10 |
-| Passed | 10 |
+| Total executed scenarios | 12 |
+| Passed at latest verification | 10 |
 | Partial passes | 2 |
 | Not executed | 11 |
+| Execution coverage | 52.2% |
 
 The smoke test is additional to the 23 planned scenarios.
 
+S02 passed at the latest verification but has demonstrated intermittent failures.
+
 ## Known Defects and Observations
 
-No confirmed product defects were identified during the executed scenarios.
+No product defects have been conclusively confirmed.
 
-Intermittent API and CI failures were observed and investigated.
+However, intermittent API errors, missing UI product results and unexpected search results were observed during testing.
 
-CI was configured to run tests sequentially to reduce concurrent API requests. Two consecutive successful CI runs followed this change, but the original root cause has not been confirmed.
+Sequential execution improved test reliability during several runs, but failures also occurred when using one worker in CI.
+
+The underlying cause remains unconfirmed.
 
 There are currently no tests marked as expected failures using `test.fail()`.
 
 See [Defect Report and Confidence Gaps](docs/defects.md) for details.
+
+## Day 20 Verification Results
+
+Final fresh clone verification was performed using commit `ac3e19f`.
+
+| Execution | Result |
+|---|---|
+| Initial fresh clone using `npm test` | 2 passed, 1 failed |
+| Sequential fresh clone using `npm test -- --workers=1` | 3 passed |
+| CI run 17, attempt 1 | 2 passed, 1 failed |
+| CI run 17, attempt 2 | 3 passed |
+
+The initial local failure occurred when S02 could not locate visible product names before the test timed out.
+
+The first CI attempt failed because the UI displayed five unexpected products alongside the four expected matching products.
+
+Both subsequent executions passed without changes to the test assertions or timeouts.
+
+These results demonstrate intermittent behaviour rather than a confirmed permanent resolution.
+
+[CI run 17](https://github.com/Jane-wahu/qa-bootcamp-capstone-jane/actions/runs/48756956827)
 
 ## Coverage Limitations
 
@@ -91,9 +120,17 @@ The following areas remain unverified or only partially verified:
 - Equal-price sorting behaviour.
 - Mobile and accessibility testing.
 - Search performance under different conditions.
-- Long-term stability of the intermittent API and CI failures.
+- Long-term stability of the live environment and automated suite.
 
 The automated suite covers selected high-priority scenarios and does not represent complete feature coverage.
+
+## Release Recommendation
+
+**HOLD**
+
+Two high-priority price boundary scenarios remain partially verified, and intermittent search reliability issues require further investigation.
+
+See the [Release Recommendation](docs/release-recommendation.md) for the supporting evidence and recommended next steps.
 
 ## Project Structure
 
@@ -101,7 +138,7 @@ The automated suite covers selected high-priority scenarios and does not represe
 |---|---|
 | `tests/` | Automated UI, API and smoke tests. |
 | `pages/` | Page Object Model classes. |
-| `docs/` | Test plan, defect reports and AI usage documentation. |
+| `docs/` | Test plan, defect report, release recommendation and AI usage documentation. |
 | `scripts/` | Environment and API connectivity checks. |
 | `.github/workflows/` | GitHub Actions CI configuration. |
 | `playwright.config.ts` | Playwright test configuration. |
@@ -118,6 +155,7 @@ Tests run sequentially in CI, and the Playwright HTML report is uploaded as an a
 
 - [Test Plan](docs/test-plan.md)
 - [Defect Report](docs/defects.md)
+- [Release Recommendation](docs/release-recommendation.md)
 - [AI Usage Log](docs/ai-log.md)
 
 ## Author
